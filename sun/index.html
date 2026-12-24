@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fff4dc">
+<title>小天使陪伴地圖</title>
+<meta name="apple-mobile-web-app-title" content="小天使陪伴地圖">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script>
+// 這一頁只負責桌面圖示，然後轉到系統，不存也不送任何資料。
+// 專屬代碼放在網址 # 後面，不會傳到放這一頁的網站。
+var APP = 'https://script.google.com/macros/s/AKfycbxpUmydROrHfowPJiJJlvM3BYvhLlQ5EL6ZUeJle4b0jr01PMEHN2MxIa1Oy2GgFcec/exec';
+var h = location.hash, m = /(?:^#|&)k=([0-9a-f]{32})(?=&|$)/.exec(h), GO = APP + (m ? '?k=' + m[1] : '');
+if (/(?:^#|&)go(?=&|$)/.test(h)) location.replace(GO); // 從桌面點進來：直接開系統
+else history.replaceState(null, '', location.pathname + '#' + (m ? 'k=' + m[1] + '&' : '') + 'go'); // 第一次：加到桌面的網址帶著 go
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#fff4dc;color:#3b1f3a;font:18px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;text-align:center}
+main{max-width:340px}
+img{width:128px;height:128px;border-radius:28px;box-shadow:0 6px 20px #c9862b33}
+h1{font-size:24px;margin:18px 0 6px}
+a{display:block;margin-top:24px;padding:14px;border-radius:999px;background:#5b2747;color:#fff;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){body{background:#2a1a28;color:#fdeedb}a{background:#ffc94d;color:#3b1f3a}}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>小天使陪伴地圖</h1>
+<p>按「分享」，選「加入主畫面」，小太陽就會出現在桌面上 ☀️</p>
+<a id="open" href="#">直接打開</a>
+</main>
+<script>document.getElementById("open").href = GO;</script>
+</body>
+</html>
