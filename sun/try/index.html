@@ -1139,11 +1139,12 @@ const qBox=p=>{const l=ql(p);if(!l||p.end)return'';const n=p.intro?`介紹人${E
 const gone=()=>{U.id='';U.after=null;U.line=0;U.see=D.mine[0]?near():0;draw();const e=document.querySelector('#angel .bye');if(e)e.scrollIntoView({block:'center'});say('好，已經停止陪伴了。\n謝謝你尊重他的決定 💛')};
 const skd=()=>{if(!U.sk)try{U.sk=JSON.parse(localStorage.getItem('angel-skip'))||[]}catch{U.sk=[]}return U.sk},skip=x=>{const a=skd();if(!a.includes(x))a.push(x);U.sk=a.slice(-60);try{localStorage.setItem('angel-skip',JSON.stringify(U.sk))}catch{}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;skip(b.dataset.sk);U.foc=1;if(b.tagName==='A')setTimeout(draw,400);else draw()});
-const wzB=()=>[$('qs').parentElement,...['tf','md0','wq2','wq','sf','mf'].map($)],wzOk=c=>{const a=[...c.querySelectorAll('input[type=radio]')];return[...new Set(a.map(x=>x.name))].every(n=>a.some(x=>x.name===n&&x.checked))};
-const wz=k=>{const a=wzB().filter(e=>!e.hidden),q=U.q=Math.max(0,Math.min(k,a.length-1)),c=a[q],last=q>0&&q===a.length-1;wzB().forEach(e=>e.classList.toggle('offq',e!==c));$('f').classList.toggle('lastq',last);$('qn').hidden=last||!wzOk(c);$('qb').hidden=!q;$('qc').hidden=!q;$('qc').textContent=`第 ${q+1} 題，共 ${a.length} 題`};
+const wzB=()=>[...($('ks')?[...$('ks').children].filter(e=>!e.matches('p,ul')):[$('qs').parentElement]),...($('ks')?['tf','sf','mf']:['tf','md0','wq2','wq','sf','mf']).map($)],wzOk=c=>{const a=[...c.querySelectorAll('input[type=radio]')].filter(x=>!x.disabled&&!x.closest('[hidden]'));return[...new Set(a.map(x=>x.name))].every(n=>a.some(x=>x.name===n&&x.checked))};
+const wz=k=>{const a=wzB().filter(e=>!e.hidden),q=U.q=Math.max(0,Math.min(k,a.length-1)),c=a[q],last=q>0&&q===a.length-1;wzB().forEach(e=>e.classList.toggle('offq',e!==c));if($('ks'))$('ks').querySelectorAll(':scope>p,:scope>ul').forEach(e=>e.classList.toggle('offq',!$('ks').contains(c)));$('f').classList.toggle('lastq',last);$('qn').hidden=last||!wzOk(c);$('qb').hidden=!q;$('qc').hidden=!q;$('qc').textContent=`第 ${q+1} 題，共 ${a.length} 題`};
 const wzGo=k=>{wz(k);$('dlg').scrollTop=0;$('dt').tabIndex=-1;$('dt').style.outline='0';$('dt').focus({preventScroll:true})};
 $('f').addEventListener('pointerdown',()=>{U.ptr=1});$('f').addEventListener('keydown',()=>{U.ptr=0});
-$('f').addEventListener('change',e=>{const q=U.q;wz(q);clearTimeout(U.qt);if(e.target.type==='radio'&&U.ptr&&!$('qn').hidden)U.qt=setTimeout(()=>{if(U.q===q&&$('dlg').open)wzGo(q+1)},260)});
+$('f').addEventListener('change',e=>{const q=U.q;clearTimeout(U.qt);setTimeout(()=>{if(U.q!==q)return;wz(q);if(e.target.type==='radio'&&U.ptr&&!$('qn').hidden)U.qt=setTimeout(()=>{if(U.q===q&&$('dlg').open)wzGo(q+1)},260)})});
+$('f').addEventListener('input',e=>{if(e.target.id==='story')setTimeout(()=>wz(U.q))});
 $('qn').addEventListener('click',()=>{clearTimeout(U.qt);wzGo(U.q+1)});$('qb').addEventListener('click',()=>{clearTimeout(U.qt);wzGo(U.q-1)});
 const blkAfter=(p,h)=>h+blkBox(p);
 const blkBox=p=>ql(p)||p.end||p.ask?'':`<div class="plan bl"><h3>傳了訊息，他沒反應？</h3><p>有些人的 LINE 會擋掉不是好友的訊息，他可能根本沒看到。</p><button type="button" data-q="block">請介紹人幫忙</button></div>`;
@@ -1198,7 +1199,6 @@ const ONE=here&&!past&&!end&&!noLv2Yet(p);let oneB=null;
 const oneV=()=>{const K=p.id+'/'+i+'/',sq=x=>/^[uUzc]/.test(x)?p.id+x:K+x,off=x=>skd().includes(sq(x)),sb=(x,t)=>`<button type="button" class="sk" data-sk="${E(sq(x))}">${t||'先跳過'}</button>`,u=D.up,uk='u'+(D.term||{}).s,ud=u&&u.on&&!u.ok&&!off(uk),un=u&&u.on&&!u.ok&&D.term.e&&-gap(D.term.e)<=2&&!off('U'+D.term.s),lid=LID.test(String(p.line||'').trim()),n=sm?[0,1,2].find(n=>!smOn(p,i,n)&&!off(n)):undefined,tot=i?3:4,c=ca(p),zs=zpick(c),zt=zs.length&&!off('z'+D.today)&&zs.some(t=>!((c.z||{})[t]||[]).includes(D.today)),cl=p.done[CO+1]&&(c.cl||'')!=='已報名'&&!off('c'),hp=typeof hopBox==='function'?hopBox():'';
 let h='',x='',w='',txt=0;oneB='';
 if(ql(p)){w='q';h=qBox(p);oneB=null}
-else if(un){w='u';h=`<div id="skw">${upRow()}${sb('U'+D.term.s,'晚點再打')}</div>`}
 else if(i&&i!==FE&&i!==FR&&!soon){w='r';txt=1;h=MUST[i]?askBox(i):'';oneB=null}
 else if(MUST[i]&&pl!==0&&pl!==1){w='p';h=mustBox(i,pl,p.cover[i+1])}
 else if(askp){w='p';h=plan}
@@ -1206,9 +1206,6 @@ else if(!i&&n===0&&!off('l')){w='l';h=lid?`<div class="plan step" id="stp"><smal
 else if(n!==undefined){w='s';h=`<div class="plan step" id="stp"><small>第 ${n+1+(i?0:1)} 件，共 ${tot} 件</small><h3>${STEP[i][n]}</h3><button type="button" class="go big" data-sm="${n}">做到了</button>${sb(n)}</div>`;x=MUST[i]&&n===2?askBox(i):!i&&n?fold('blk','他沒反應？',blkBox(p)):i===FE?ideas:fold('say1','不知道怎麼說？',talk)}
 else if(i===FR){const L=LIT(p),m=[0,1,2].filter(n=>!L[n][1]),n=m.find(n=>!off('t'+n))??m[0];w='t';h=`<div class="plan step" id="lit"><small>點亮三件事，打開一份小禮物<br>已經點亮 ${3-m.length} 件</small><h3>${L[n][0]}</h3><button type="button" class="go big" data-lit="${n}">做到了，點亮它</button>${m.find(q=>q!==n&&!off('t'+q))!==undefined?sb('t'+n,'先看下一件'):''}<button id="open" hidden></button></div>`;x=(m.every(n=>n===m.at(-1)||off('t'+n))?hp:'')+fold('say1','不知道怎麼開口？',talk)}
 else if(!i){w='r';h=`<div class="plan step"><h3>跟${k}聊過了嗎？</h3><p>回來說一聲就好 😊</p></div>`;oneB=null;x=fold('blk','他沒反應？',blkBox(p))}
-else if(ud){w='u';h=`<div id="skw">${upRow()}${sb(uk,'晚點再打')}</div>`}
-else if(zt){w='z';h=`<div id="skw">${pz(p)}${sb('z'+D.today,'今天先這樣')}</div>`}
-else if(cl){w='c';h=`<div id="skw">${club(p)}${sb('c','知道了')}</div>`}
 else if(i===FE){w='r';h=hp||`<div class="plan step"><h3>跟${k}去過心靈饗宴了嗎？</h3><p>不急，去過再回來回報就好 😊</p></div>`;x=ideas;oneB=null}
 else{w='w';txt=1;h=hp;oneB='<button class="go big" id="talk">今天有跟他聊天</button>'}
 const G1=[oneB===''&&(!i||i===FE)?'<button class="xt bk" id="open"><span aria-hidden="true">📝</span><b>直接回報</b><small>已經做過了，按這裡</small></button>':'',w==='w'?'':'<button id="talk" class="xt bk"><span aria-hidden="true">💬</span><b>今天有跟他聊天</b><small>聊過了，就來記一下</small></button>',i&&i!==FE&&!p.done[FE+1]?`<button data-g="${FE}" class="xt bk"><span aria-hidden="true">✨</span><b>約他去心靈饗宴</b><small>隨時都可以，去過了也按這裡</small></button>`:'',x2,sm?smCard(p,i):'',p.done[CO+1]&&w!=='c'?club(p):'',soon&&isE&&pl!==undefined&&w!=='p'?fold('chg','改會不會陪他去',plan):'',p.r.length?fold('ours',`你和${k}的故事`,p.r.slice().reverse().map((r,j)=>story(r,!j)).join('')):''].join(''),
