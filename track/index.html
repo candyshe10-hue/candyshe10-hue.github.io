@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5a3d09">
+<title>太陽追蹤</title>
+<meta name="apple-mobile-web-app-title" content="太陽追蹤">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(#7a530d,#3a2606) fixed;color:#fff3cf;font:18px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;text-align:center}
+main{width:100%;max-width:340px}
+img{width:128px;height:128px;border-radius:28px;box-shadow:0 8px 24px #0006}
+h1{font-size:26px;margin:18px 0 6px}
+a{display:block;margin-top:24px;padding:18px;border-radius:999px;background:linear-gradient(#ffe38a,#e2aa28);color:#2a1b03;text-decoration:none;font-weight:700;font-size:20px}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>太陽追蹤</h1>
+<p id="p"></p>
+<a id="open" hidden>打開</a>
+</main>
+<script>
+// 這一頁只負責桌面圖示，不存也不送任何資料。要打開哪一頁寫在網址 # 後面，不會傳到放這一頁的網站。
+// 不自動轉址：要由人按連結，iPhone 才會交給 Claude App 打開（App 裡已經登入）。
+const m = /(?:^#|&)a=([A-Za-z0-9]{20,30})(?=&|$)/.exec(location.hash), again = /(?:^#|&)go(?=&|$)/.test(location.hash), p = document.getElementById('p'), a = document.getElementById('open');
+if (m) {
+  a.href = 'https://claude.ai/artifact/' + m[1]; a.hidden = false;
+  p.textContent = again ? '' : '按「分享」，選「加入主畫面」，圖示就會出現在桌面上。';
+  if (!again) history.replaceState(null, '', location.pathname + '#a=' + m[1] + '&go'); // 加到桌面的網址帶著 go
+} else p.textContent = '這個網址不完整，請用原本收到的連結打開。';
+</script>
+</body>
+</html>
