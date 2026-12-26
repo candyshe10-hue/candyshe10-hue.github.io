@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 宇宙禮物測驗</title>
+<meta name="description" content="6 個問題，看看現在的你最需要收到哪一份禮物。">
+<meta property="og:title" content="2027 年，宇宙想送你哪一份禮物？">
+<meta property="og:description" content="6 個問題，看看現在的你最需要收到哪一份禮物。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://candyshe10-hue.github.io/gift2027/">
+<meta property="og:image" content="https://candyshe10-hue.github.io/gift2027/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#4a1622">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wine:#7a2e3a;--night:#3d101b;--cream:#fbf7f1;--ink:#3b2a2c;--muted:#6f5a58;--gold:#e8c88d;--line:#e4d6ca;--foil:linear-gradient(120deg,#d9ab62,#f8e6bd 45%,#dfb46e 75%,#f3d9a4);--serif:"Noto Serif TC","Songti TC",serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--cream);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.dark{background:radial-gradient(120% 70% at 50% 18%,#8a3646 0,#5e1f2d 48%,var(--night) 100%) no-repeat var(--night);min-height:100svh}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.45}
+.in{max-width:540px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{display:block}
+:focus-visible{outline:3px solid #d99a94;outline-offset:3px}
+h2:focus{outline:0}
+.gold{background:var(--foil);color:#4a1622;border:0;border-radius:99px;min-height:58px;width:100%;padding:12px 20px;font-weight:700;font-size:18px;box-shadow:0 14px 30px -14px #000a,inset 0 1px 0 #fff8}
+.gold:active{transform:scale(.98)}
+.link{background:none;border:0;color:var(--muted);min-height:44px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+
+#home{color:#fff;text-align:center;padding:22px 0 36px}
+.brand{font-family:var(--serif);font-weight:500;color:var(--gold);font-size:16px}
+.gifts{cursor:pointer;overflow:visible;width:100%;max-width:500px;margin:4px auto 0}
+.gifts .g{transform-box:fill-box;transform-origin:50% 100%;animation:drop .75s both}
+@keyframes drop{0%{transform:translateY(-440px) rotate(var(--a));animation-timing-function:cubic-bezier(.5,0,.9,.6)}55%{transform:none;animation-timing-function:ease-out}64%{transform:scale(1.07,.9);animation-timing-function:ease-out}78%{transform:translateY(-16px);animation-timing-function:ease-in}90%{transform:scale(1.02,.97)}100%{transform:none}}
+#rain{position:absolute;inset:0;height:100svh;overflow:hidden;pointer-events:none}
+#rain svg{position:absolute;top:-90px;overflow:visible;animation:rain 1.5s cubic-bezier(.4,.1,.8,.7) forwards}
+@keyframes rain{to{transform:translateY(calc(100svh + 190px)) rotate(var(--a))}}
+.fl{animation:in .5s 1.2s both,fl 4s 1.7s ease-in-out infinite}
+@keyframes in{from{opacity:0;transform:scale(.6)}}
+@keyframes fl{50%{opacity:.45}}
+.fl{transform-origin:260px 180px}
+#snd{position:absolute;z-index:2;top:34px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #e8c88d80;background:#4a1622cc;color:var(--gold);padding:9px}
+#snd .no{display:none}
+#snd[aria-pressed=false] .no{display:block}
+#snd[aria-pressed=false]{color:#d9bcae}
+#home h1{font-size:clamp(25px,8.6vw,44px);margin:10px 0 12px}
+#home p{font-size:clamp(14px,4.2vw,17px);color:#f3dcd4;margin-bottom:24px}
+#home h1 span{animation:ch .45s ease-out both}
+@keyframes ch{from{opacity:0;filter:blur(5px)}}
+#home p,#start,#home small{animation:up .5s 1.9s ease-out both}
+#start{animation-delay:2s}
+#home small{animation-delay:2.1s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+#home small{display:block;margin-top:14px;font-size:14px;color:#e6c8c0}
+
+#quiz{color:#fff;padding:20px 0 40px}
+.dots{display:flex;gap:8px}
+.dots i{flex:1;height:4px;border-radius:9px;background:#fff3}
+.dots i.on{background:var(--foil)}
+.count{font-size:14px;color:#e6c8c0;margin-top:10px}
+#qart{width:88px;height:88px;margin:6px auto 8px}
+#quiz h2{font-size:clamp(20px,6vw,24px);text-align:center;margin-bottom:18px;word-break:keep-all;overflow-wrap:anywhere}
+.opt,.tarot{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.opt{display:block;width:100%;text-align:left;min-height:60px;padding:12px 18px;margin-bottom:10px;border:1px solid #e8c88d66;border-radius:18px;background:#ffffff14;color:#fff;line-height:1.6;transition:background .2s,border-color .2s}
+.opt.on{background:var(--foil);border-color:#f8e6bd;color:#4a1622;font-weight:700}
+@media(hover:hover){.opt:not(.on):hover{background:#ffffff26}}
+#quiz .link{color:#e6c8c0}
+.slide{animation:sl .45s ease both}
+@keyframes sl{from{opacity:0;transform:translateX(24px)}}
+
+#wrap{color:#fff;text-align:center;padding:8vh 0 40px}
+#wrap h2{font-size:27px}
+#wrap p{color:#f3dcd4;margin:10px 0 0}
+.bx{display:block;width:min(82vw,330px);margin:16px auto 10px;padding:0;border:0;background:none}
+.bx svg{width:100%;overflow:visible}
+.bx .all{transform-origin:150px 300px;animation:shake 2.6s ease-in-out infinite}
+@keyframes shake{0%,72%,100%{transform:rotate(0)}76%,84%,92%{transform:rotate(-2.4deg)}80%,88%{transform:rotate(2.4deg)}}
+.bx .lid{transition:transform 1.8s cubic-bezier(.35,.9,.4,1),opacity .8s 1.1s;transform-origin:150px 160px}
+.bx .rays{transform:scale(.2);opacity:0;transform-origin:150px 160px;transition:transform 2.2s .3s ease-out,opacity .9s .3s}
+.bx.go .all{animation:none}
+#wrap h2,#wrap p{transition:opacity .3s}
+.off{opacity:0}
+.bx.go .lid{transform:translate(46px,-130px) rotate(24deg);opacity:0}
+.bx.go .rays{transform:scale(1.25);opacity:1}
+#flash{position:fixed;inset:0;background:#fff6df;opacity:0;pointer-events:none;transition:opacity .7s}
+#flash.on{opacity:1}
+
+.top{background:radial-gradient(120% 80% at 50% 30%,#8f3a49 0,#642231 55%,var(--night) 100%);color:#fff;text-align:center;padding:26px 0 40px;overflow:hidden}
+.top .s{color:#f3dcd4}
+.top h2{font-size:42px;margin:0 0 4px;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .n{font-size:18px}
+.stage{position:relative;width:min(58vw,220px);margin:18px auto 22px}
+.stage svg{position:relative;width:100%;border-radius:15px;animation:card 1s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes card{from{transform:translateY(60px) rotate(-8deg) scale(.8);opacity:0}}
+.stage .halo{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f8dfa866 0,#f8dfa822 40%,transparent 66%)}
+.part{padding:30px 0}
+.part h3{font-size:22px;color:var(--wine);margin-bottom:10px}
+.pre{white-space:pre-line}
+.now{position:relative;margin-top:-20px;background:#fffdf9;border:1px solid #ead9b9;border-radius:22px;padding:26px 18px;text-align:center;box-shadow:0 18px 40px -26px #5e1f2d}
+.now h3{font-size:21px;color:var(--wine);margin-bottom:6px}
+.hit span{display:block;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.hit span+span{margin-top:10px}
+.hit{font:700 clamp(17px,4.9vw,21px)/1.6 var(--serif);color:var(--wine);background:#f7e8e3;border-radius:20px;padding:24px 20px;margin-top:18px}
+.q{margin-top:12px;padding:12px 16px;border-radius:16px;background:#f7e8e3;text-align:left;font-weight:500;line-height:1.7}
+.q small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+#bless,#say{word-break:keep-all;overflow-wrap:anywhere}
+#bless{font-size:clamp(15px,4.6vw,17px)}
+.says{margin:4px 0 24px}
+.says h4{margin:0 0 12px;font:700 18px/1.5 var(--serif);color:var(--wine);text-align:center}
+.says p{margin:0 0 10px;padding:13px 16px;width:fit-content;max-width:94%;border-radius:6px 20px 20px 20px;background:#eceff3;color:#26262b;font-size:16px;line-height:1.65;white-space:pre-line}
+.how{margin:0 0 20px;padding:18px 18px 16px;border-radius:20px;background:#f6ecdc}
+.how h4{margin:0 0 8px;font:700 18px/1.5 var(--serif);color:var(--wine)}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.how li{position:relative;padding:4px 0 4px 36px;line-height:1.65;counter-increment:n;text-wrap:pretty}
+.how li::before{content:counter(n);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--wine);color:#fff;font-size:14px;line-height:24px;text-align:center}
+.stuck{margin:6px 0 14px;font:700 clamp(19px,5.6vw,23px)/1.7 var(--serif);color:var(--wine);text-wrap:pretty}
+.talk{margin-bottom:14px;text-wrap:pretty}
+.real{margin-top:22px}
+.down{margin-top:34px;text-align:center;font-weight:500}
+.gift{position:relative;margin-top:58px;padding:52px 20px 20px;border-radius:24px;background:#fffdf9;border:1.5px solid #d9ab62;box-shadow:0 22px 44px -30px #5e1f2d;text-align:center}
+.knot{position:absolute;left:50%;top:-44px;width:112px;transform:translateX(-50%)}
+.gift h3{font-size:clamp(21px,6.2vw,25px);color:var(--wine);margin-bottom:12px}
+.gift h4{margin:0 0 6px;font:500 15px/1.6 "Noto Sans TC","PingFang TC",sans-serif;color:var(--muted)}
+.own{margin:0 0 28px;text-align:left;text-wrap:pretty}
+.bless p{line-height:1.9}
+.say{position:relative;margin-top:24px;padding:26px 14px 22px;border-radius:18px;color:#fff;background:radial-gradient(120% 100% at 50% 0,#8f3a49,#4a1622)}
+.say h4{color:var(--gold)}
+.say p{font:700 clamp(17px,5vw,21px)/1.8 var(--serif)}
+.say small{display:block;font-size:14px;color:#f3dcd4;margin-top:10px}
+.next{padding:40px 0 10px}
+.next h3{text-align:center;font-size:clamp(20px,6vw,25px);color:var(--wine);margin-bottom:10px}
+.real{margin-bottom:20px;padding:22px 16px;border-radius:20px;border:1.5px solid #d9ab62;background:#fffdf9;text-align:center;box-shadow:0 18px 36px -30px #5e1f2d}
+.real small{font-size:14px;color:var(--muted)}
+.real p{margin-top:6px;font:700 clamp(18px,5.3vw,22px)/1.65 var(--serif);color:var(--wine);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.line{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-top:14px;padding:12px 20px;border-radius:99px;background:#067a38;color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 14px 26px -14px #067a38}
+.line svg{width:26px;height:26px;fill:#fff}
+.hint{text-wrap:balance;font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+.foot{text-align:center;padding:20px 0 100px}
+.foot p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px}
+.foot a,.hint a{color:var(--wine)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 20px calc(12px + env(safe-area-inset-bottom,0px));background:#fbf7f1f2;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+#bar.on{transform:none;visibility:visible}
+#bar .line{max-width:500px;margin:0 auto;min-height:54px;font-size:17px}
+</style>
+</head>
+<body class="dark">
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<button id="snd" aria-label="聖誕音樂" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg></button>
+<section id="home"><div id="rain" aria-hidden="true"></div><div class="in">
+  <div class="brand">巧敲・聖誕跨年限定</div>
+  <svg class="gifts" viewBox="0 0 520 350" role="img" aria-label="下雪的夜裡，聖誕樹旁堆滿了禮物"></svg>
+  <h1 aria-label="2027 年，宇宙想送你哪一份禮物？"></h1>
+  <p>這一年，你可能有很多沒有說出口的願望<br>也有一些努力了很久，還沒有實現的事<br>透過 6 個問題，看看現在的你<br>最需要收到哪一份禮物</p>
+  <button class="gold" id="start">開啟我的聖誕禮物</button>
+  <small>免費測驗・約 2 分鐘</small>
+</div></section>
+
+<section id="quiz" hidden><div class="in">
+  <div class="dots" id="dots"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div id="slide">
+    <div id="qart"></div>
+    <h2 id="q" tabindex="-1"></h2>
+    <div id="opts"></div>
+  </div>
+  <button class="link" id="back">回上一題</button>
+</div></section>
+
+<section id="wrap" hidden><div class="in">
+  <h2 id="ready" tabindex="-1">你的禮物準備好了</h2>
+  <p>先深呼吸一下<br>想著你最希望 2027 改變的那件事</p>
+  <button id="box" class="bx" aria-label="拆開禮物"></button>
+  <button class="gold" id="open">我準備好了，拆開</button>
+</div></section>
+
+<section id="result" hidden>
+  <div class="top"><div class="in">
+    <span class="s">宇宙想送你的 2027 禮物</span>
+    <h2 id="name" tabindex="-1"></h2>
+    <div class="stage"><div class="halo"></div><div id="art"></div></div>
+    <p class="s">這份禮物，很像塔羅的「<span id="card"></span>」</p>
+  </div></div>
+  <div class="in">
+    <div class="now"><h3>6 題裡，有 <span id="many"></span> 題<br>你都在說同一件事</h3><div id="said"></div></div>
+    <p class="pre hit" id="hit"></p>
+    <div class="next" id="next">
+      <h3>為什麼會<br>一直卡在這裡？</h3>
+      <p class="stuck" id="stuck"></p>
+      <p class="talk" id="why"></p>
+      <p class="talk">剛剛的6個問題，讓你初步看見了自己目前的卡點。</p>
+      <p class="talk">至於接下來該怎麼走，我們可以透過塔羅一起釐清🔮</p>
+      <div class="real"><small>你現在心裡真正想問的，也許是</small><p id="real"></p></div>
+      <div class="says"><h4>找巧敲算完塔羅的反饋</h4><div id="says"></div></div>
+      <div class="how"><h4>找巧敲看，會怎麼進行</h4><ol><li>把這一題傳給我，我會先聽你說說現在的狀況</li><li>想看的話，我會親自為你抽三張牌</li><li>把牌的照片和解讀傳給你🔮</li></ol></div>
+      <a class="line" id="line" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.6 7.3 8.4 7.9.900.2.800.5.600 1.7-.1.5-.4 1.5.9 1 1.2-.5 6.5-3.8 8.9-6.6C22.3 13.6 22 12.3 22 11c0-4.4-4.5-8-10-8Z"/></svg>想找巧敲看這題</a>
+      <p class="hint">文字已經幫你打好，在 LINE 按送出我才會收到<br>還沒加好友？<a id="add" href="https://line.me/R/ti/p/@550gvaox" target="_blank" rel="noopener">先加巧敲的 LINE</a></p>
+    </div>
+    <p class="down">最後，還有一份禮物要送你🎁</p>
+    <div class="gift">
+      <div class="knot" id="knot"></div>
+      <h4>2027 年，宇宙想送你的方向是</h4>
+      <h3 class="pre" id="dir"></h3>
+      <p class="own" id="body"></p>
+      <div class="bless"><h4>送你的祝福</h4><p class="pre" id="bless"></p></div>
+      <div class="say"><h4>2027年的肯定語</h4><p class="pre" id="say"></p><small>每天早上看著鏡子，念三次給自己聽✨</small></div>
+    </div>
+    <div class="foot">
+      <button class="link" id="again">再玩一次</button>
+      <p>喜歡的話，截圖分享到限動，標記 <a href="https://instagram.com/chiao_ah" target="_blank" rel="noopener">@chiao_ah</a></p>
+      <p>這是陪你認識自己的小測驗，不是命運的定論，也不取代醫療、法律、心理或投資等專業建議。頁面會匿名計算測驗人數，你的答案只會在你按送出後傳到 LINE。</p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="bar"><a class="line" id="line2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.6 7.3 8.4 7.9.900.2.800.5.600 1.7-.1.5-.4 1.5.9 1 1.2-.5 6.5-3.8 8.9-6.6C22.3 13.6 22 12.3 22 11c0-4.4-4.5-8-10-8Z"/></svg>想找巧敲看這題</a></div>
+<div id="flash" aria-hidden="true"></div>
+
+<script>
+{
+// 統計：寫進「巧敲能量檢測紀錄」試算表的「點擊紀錄」。只記匿名編號和按了什麼。
+const API="https://script.google.com/macros/s/AKfycbxmsd7k5KjtpntoGd5KpEv3b63lMjYd7_wbfOxYD74cUPiLmOGS3eC-WuLlGT5YZ3vtbA/exec";
+const LIVE=location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname);
+const $=i=>document.getElementById(i);
+let uid="";try{uid=localStorage.gift27||(localStorage.gift27=crypto.randomUUID())}catch{uid="g"+Date.now()+Math.random().toString(36).slice(2,8)}
+const src=(new URLSearchParams(location.search).get("src")||(/ Line\//i.test(navigator.userAgent)?"LINE（未標記）":/Instagram/i.test(navigator.userAgent)?"IG（未標記）":"其他")).slice(0,40);
+const sent=new Set();
+const track=w=>{if(sent.has(w))return;sent.add(w);if(!LIVE)return;try{fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"click",what:"2027禮物｜"+w,id:uid,topic:"",src})}).catch(()=>{})}catch{}};
+
+// 每個選項後面是對應的禮物：love 愛、rich 豐盛、way 方向、brave 勇氣。每題一分，同分看第三題。
+const Q=[
+["回顧這一年，哪件事情最讓你感到遺憾？", [["明明很用心對待一個人，卻沒有得到期待中的愛", "love"], ["已經很努力工作，生活卻沒有明顯改善", "rich"], ["做了很多事情，還是不知道自己到底想要什麼", "way"], ["有些事情明明想改變，卻一直沒有勇氣開始", "brave"]]],
+["最近的你，最常在心裡問自己哪一句話？", [["我到底還要這樣過多久？", "brave"], ["為什麼我付出了這麼多，還是沒有得到相同的回應？", "love"], ["我是不是選錯方向了？", "way"], ["到底要怎麼做，才能讓自己的生活更穩定？", "rich"]]],
+["如果 2027 年可以幫你解決一個問題，你會選擇什麼？", [["找到自己適合發展的人生方向", "way"], ["擁有更穩定、更理想的收入", "rich"], ["改善感情，或遇到適合自己的人", "love"], ["不再被過去的經歷影響，勇敢開始新的生活", "brave"]]],
+["哪一種情況，最接近你目前的生活？", [["明明知道自己想改變什麼，卻遲遲沒有行動", "brave"], ["有很多選擇，卻不知道該選哪一個", "way"], ["很容易因為別人的態度，影響自己的情緒", "love"], ["每天都很忙，卻沒有累積出自己想要的成果", "rich"]]],
+["你現在最羨慕哪一種人？", [["有穩定收入，也有能力選擇自己想過的生活", "rich"], ["知道自己要什麼，而且確定自己正在朝對的方向前進", "way"], ["有一個願意理解自己、互相支持的伴侶", "love"], ["敢於離開不適合自己的生活，重新開始", "brave"]]],
+["如果聖誕老人可以給你一句提醒，你最想聽到什麼？", [["你不需要再透過過度付出，證明自己值得被愛", "love"], ["你過去累積的能力，有機會創造更多價值", "rich"], ["你不需要什麼都會，你需要找到值得深耕的方向", "way"], ["你可以不用等到完全不害怕，才開始改變", "brave"]]]
+];
+const R={
+love:{n:"愛與被珍惜",
+ g:"愛",
+ c:["#eba5ab", "#d37d85"],
+ card:"聖杯二",
+ hit:"你總是習慣先理解對方\n他很忙、他很累、他也有自己的難處\n可是當你受委屈的時候\n卻還要說服自己不要想太多\n其實你也只是希望，有人能像你在乎他一樣在乎你🥹",
+ bless:"祝福你不再需要很懂事，才能被好好對待\n而是有人願意主動理解你\n想念的時候可以直接說\n也不需要總是猜自己重不重要🤍",
+ say:"我值得被好好珍惜\n我願意讓愛走向我，也願意好好愛自己",
+ dir:"把給別人的溫柔\n也留一份給自己",
+ body:"你不用再靠更懂事、更體貼，去換一個人留下來。先說出自己要什麼，願意珍惜你的人，才知道該怎麼靠近你。",
+ stuck:"你不是不值得被愛，而是太習慣先照顧別人，忘了說出自己也需要被照顧🥹",
+ why:"有時候我們一直付出，是因為相信只要對他夠好，他就會懂，卻忘了停下來看看，這份感情裡是不是一直都只有自己在努力。",
+ q:"我現在付出的這份感情，值得繼續用心經營，還是已經到了該先照顧自己的時候？"},
+rich:{n:"豐盛與成長",
+ g:"豐盛",
+ c:["#e9bd6d", "#cf9a43"],
+ card:"金幣八",
+ hit:"明明每天都很努力\n卻還是要為了生活精打細算\n其實你想要的也不是大富大貴\n只是希望有一天\n不用再因為錢，放棄自己想要的生活🥹",
+ bless:"祝福你不再只是為了生活而賺錢\n而是有能力選擇自己想過的生活\n買喜歡的東西時不再有罪惡感\n也不需要總是擔心明天夠不夠用💰",
+ say:"我的能力值得被看見\n我願意讓每一份努力，累積成屬於自己的豐盛",
+ dir:"把努力放在\n會慢慢累積的地方",
+ body:"你不用什麼都做。從已經會的事情裡，選一件最值得的做深，讓每一次付出都算數，而不是每個月重新來過。",
+ stuck:"你不是不夠努力，而是還沒找到讓努力累積成成果的方法🥹",
+ why:"有時候我們一直堅持，是因為相信再努力一點就會變好，卻忘了停下來看看，自己是不是用錯了方式。",
+ q:"我現在努力的方向，值得繼續深耕，還是已經到了該調整的時候？"},
+way:{n:"清晰與方向",
+ g:"方向",
+ c:["#8fb3c9", "#6690aa"],
+ card:"隱者",
+ hit:"你不是不願意努力\n而是看著身邊的人​慢慢有了自己的方向\n自己卻還不知道該往哪裡走\n你最害怕的不是辛苦\n而是努力了很久，才發現自己走錯了路🥹",
+ bless:"祝福你不再只是跟著別人的腳步走\n而是慢慢走出自己喜歡的樣子\n做決定的時候，心裡是踏實的\n也不需要總是擔心自己比別人慢✨",
+ say:"我相信自己的感覺\n我走的每一步，都在帶我靠近適合自己的生活",
+ dir:"不用急著找到終點\n先走對下一步",
+ body:"你不用一次想清楚整個人生。先選一件你願意持續做下去的事，走著走著，方向會越來越清楚。",
+ stuck:"你不是沒有能力，而是還沒找到一個讓自己願意安心投入的方向🥹",
+ why:"有時候我們一直想、一直比較，是因為害怕選錯會浪費時間，卻忘了停下來看看，遲遲沒有決定，其實也正在消耗自己。",
+ q:"我現在走的這條路，適合繼續走下去，還是已經到了該換個方向的時候？"},
+brave:{n:"勇氣與新生",
+ g:"勇氣",
+ c:["#3f7359", "#2a5441"],
+ card:"聖杯八",
+ hit:"其實你心裡早就知道\n自己不想再繼續這樣生活了\n可是每次想要做出改變\n又會擔心萬一選錯了，生活會不會變得更糟\n你不是不夠勇敢，只是太想為自己做一個好的決定🥹",
+ bless:"祝福你不再只是勉強自己撐下去\n而是有力量選擇新的生活\n想起過去的時候，心裡是平靜的\n也不需要總是擔心重新開始太晚🤍",
+ say:"我有能力重新開始\n我願意放下過去，迎接屬於自己的新生活",
+ dir:"不用等到不害怕\n先為自己動一小步",
+ body:"你不用一次推翻現在的生活。先從一件小小的、只為了自己的事開始，你會慢慢想起來，自己其實有選擇。",
+ stuck:"你不是不夠勇敢，而是一個人把所有後果都想過了，才遲遲不敢跨出去🥹",
+ why:"有時候我們一直忍著，是因為相信再撐一下就會過去，卻忘了停下來看看，現在的生活是不是早就不適合自己了。",
+ q:"我現在的生活，應該再給它一點時間，還是已經到了該重新開始的時候？"}
+};
+const star=(x,y,r,f="#e8c88d")=>`<path fill="${f}" d="M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z"/>`;
+const bow=(x,y,s,f,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${d}" d="M-3 0C-14 14-22 24-30 27L-17 29-13 38C-6 26 0 14 3 2ZM3 0C14 14 22 24 30 27L17 29 13 38C6 26 0 14-3 2Z"/><path fill="${f}" d="M0 0C-12-28-44-34-46-14-47 4-20 8 0 0ZM0 0C12-28 44-34 46-14 47 4 20 8 0 0Z"/><path fill="${d}" d="M-6-2C-16-16-34-20-35-11-35-3-18 0-6-2ZM6-2C16-16 34-20 35-11 35-3 18 0 6-2Z"/><rect x="-8" y="-8" width="16" height="15" rx="6" fill="${f}"/></g>`;
+const box=(x,y,w,h,[a,b],r,rd)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${a}"/><path d="M${x+w*.7} ${y}h${w*.3-4}q4 0 4 4v${h-8}q0 4-4 4h${-(w*.3-4)}z" fill="${b}"/><rect x="${x}" y="${y}" width="${w}" height="${h*.1}" fill="${b}"/><rect x="${x+w/2-w*.07}" y="${y}" width="${w*.14}" height="${h}" fill="${r}"/><rect x="${x+w/2+w*.03}" y="${y}" width="${w*.04}" height="${h}" fill="${rd}"/>`;
+const lid=(x,y,w,h,[a,b],r,rd)=>`<rect x="${x-6}" y="${y}" width="${w+12}" height="${h}" rx="5" fill="${a}"/><path d="M${x+w*.7} ${y}h${w*.3+1}q5 0 5 5v${h-10}q0 5-5 5h${-(w*.3+1)}z" fill="${b}"/><rect x="${x+w/2-w*.07}" y="${y}" width="${w*.14}" height="${h}" fill="${r}"/>${bow(x+w/2,y,w/110,r,rd)}`;
+const full=(x,y,w,h,c,r,rd)=>box(x,y,w,h,c,r,rd)+lid(x,y-w*.2,w,w*.22,c,r,rd);
+const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="#8a5a34" d="M-9-24H9V6H-9z"/>${[[0,58],[-44,47],[-84,35]].map(([d,w])=>`<path fill="#3f7359" d="M0 ${d-92}L${w} ${d-18}Q0 ${d-6} ${-w} ${d-18}Z"/><path fill="#2a5441" d="M0 ${d-92}L${w} ${d-18}Q30 ${d-10} 8 ${d-10}Z"/><path fill="#fbf1e6" d="M0 ${d-92}L${w*.36} ${d-65}Q${w*.2} ${d-56} ${w*.08} ${d-64} ${-w*.12} ${d-54} ${-w*.36} ${d-65}Z"/>`).join("")}</g>`;
+const W=["#fbf1e6","#dcc9b8"],D=["#8e3542","#6b2230"],G=["#efcf92","#c89a50"];
+document.querySelector(".gifts").innerHTML=
+ `<defs><radialGradient id="gl"><stop stop-color="#f8dfa8" stop-opacity=".5"/><stop offset="1" stop-color="#f8dfa8" stop-opacity="0"/></radialGradient></defs><circle cx="260" cy="190" r="210" fill="url(#gl)"/>`
+ +tree(70,318,1)+tree(462,318,.86)+tree(128,310,.55)
+ +`<path fill="#fbf1e6" d="M0 322Q130 292 270 312T520 306V338Q400 352 260 348T0 340Z"/><path fill="#e2d0c6" d="M0 340Q120 330 260 340T520 330V338Q400 352 260 348T0 345Z"/>`
+ +`<g class="fl">${star(96,70,13)}${star(260,30,18)}${star(424,74,14)}${star(172,60,8,"#fbf1e6")}${star(350,44,8,"#fbf1e6")}${star(34,130,8,"#fbf1e6")}${star(488,140,8,"#fbf1e6")}</g>`
+ +[[268,128,112,196,R.love.c,W],[150,158,106,166,R.way.c,W],[366,196,86,128,R.rich.c,D],[72,212,92,114,R.brave.c,G],[196,226,122,104,["#b84b5a","#8e3442"],G],[322,254,88,78,["#fbf1e6","#dcc9b8"],D],[120,268,76,64,R.rich.c,D],[424,266,72,66,R.brave.c,G],[24,274,78,60,R.love.c,W]].map(([x,y,w,h,c,[a,b]],i)=>`<g class="g" style="--a:${i%2?18:-18}deg;animation-delay:${(.05+i*.06).toFixed(2)}s">${full(x,y,w,h,c,a,b)}</g>`).join("");
+const chest=c=>`<svg viewBox="0 0 300 330"><g class="rays">${[...Array(16)].map((_,i)=>`<path fill="#f8dfa8" opacity="${i%2?.35:.6}" d="M150 160l-9 -${i%2?120:160}h18z" transform="rotate(${i*22.5} 150 160)"/>`).join("")}<circle cx="150" cy="160" r="60" fill="#fff6df"/></g><ellipse cx="150" cy="306" rx="130" ry="13" fill="#3d101b"/><g class="all">${box(60,160,180,144,c,...G)}<g class="lid">${lid(60,126,180,40,c,...G)}</g></g></svg>`;
+$("box").innerHTML=chest(["#b84b5a","#8e3442"]);
+// 開場從天上掉下來的禮物
+$("rain").innerHTML=[...Array(18)].map((_,i)=>{const w=34+i*7%5*8,c=[R.love.c,R.rich.c,["#b84b5a","#8e3442"],R.way.c,R.brave.c,["#fbf1e6","#dcc9b8"]][i%6],t=[W,D,G,W,G,D][i%6];return`<svg viewBox="0 0 100 110" style="left:${(i*41+6)%92}%;width:${w}px;--a:${i%2?150:-130}deg;animation-delay:${(i*.05).toFixed(2)}s;animation-duration:${1+i%4*.13}s">${full(8,36,84,72,c,...t)}</svg>`}).join("");
+// 標題等禮物堆好，再一個字一個字出現
+{let i=0;document.querySelector("#home h1").innerHTML=["2027 年，宇宙想送你","哪一份禮物？"].map(l=>`<span aria-hidden="true" style="animation:none">${l.split(/(?<=^2027) |(?<=[^0-9 ])/).map((c,j)=>`<span style="animation-delay:${(.9+i++*.07).toFixed(2)}s">${c}${c==="2027"?" ":""}</span>`).join("")}</span>`).join("<br>")}
+// 下雪
+const cv=$("sky"),cx=cv.getContext("2d");let sw=0,sh=0,raf=0,last=0;
+const flakes=[...Array(75)].map((_,i)=>({x:Math.random(),y:Math.random(),r:1+i%5*.75,p:Math.random()*6.3}));
+const paint=t=>{const d=Math.min(t-last,60)/1000;last=t;cx.clearRect(0,0,sw,sh);cx.fillStyle="#fff";for(const f of flakes){f.y+=d*(18+f.r*16)/sh;if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.globalAlpha=.25+f.r*.1;cx.beginPath();cx.arc(f.x*sw+Math.sin(t/1600+f.p)*f.r*7,f.y*sh,f.r,0,7);cx.fill()}raf=requestAnimationFrame(paint)};
+const size=()=>{const k=Math.min(devicePixelRatio||1,2);sw=innerWidth;sh=innerHeight;cv.width=sw*k;cv.height=sh*k;cx.setTransform(k,0,0,k,0,0)};
+const snow=on=>{cv.hidden=!on;cancelAnimationFrame(raf);if(on){size();last=performance.now();raf=requestAnimationFrame(paint)}};
+addEventListener("resize",()=>{if(!cv.hidden&&(innerWidth!==sw||innerHeight>sh))size()});
+// 聖誕音樂盒：Jingle Bells、We Wish You a Merry Christmas（傳統歌曲，由網頁即時合成，沒有用到錄音）。
+// 每個音是「音名 拍數」，| 分小節；低音每小節一個和弦。
+const SONG=[[4,"E5 1 E5 1 E5 2|E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5|E5 4|F5 1 F5 1 F5 1.5 F5 .5|F5 1 E5 1 E5 1 E5 .5 E5 .5|E5 1 D5 1 D5 1 E5 1|D5 2 G5 2|E5 1 E5 1 E5 2|E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5|E5 4|F5 1 F5 1 F5 1.5 F5 .5|F5 1 E5 1 E5 1 E5 .5 E5 .5|G5 1 G5 1 F5 1 D5 1|C5 4","C C C C F C G G C C C C F C G C"],
+[3,"- 2 G4 1|C5 1 C5 .5 D5 .5 C5 .5 B4 .5|A4 1 A4 1 A4 1|D5 1 D5 .5 E5 .5 D5 .5 C5 .5|B4 1 G4 1 G4 1|E5 1 E5 .5 F5 .5 E5 .5 D5 .5|C5 1 A4 1 G4 .5 G4 .5|A4 1 D5 1 B4 1|C5 2 G4 1|C5 1 C5 1 C5 1|B4 2 B4 1|C5 1 B4 1 A4 1|G4 2 D5 1|E5 1 D5 1 C5 1|G5 1 G4 1 G4 .5 G4 .5|A4 1 D5 1 B4 1|C5 3","- C F D G C a G C C G F G C G G C"]];
+const CH={C:["C3","E4","G4"],F:["F3","F4","A4"],G:["G3","D4","G4"],D:["D3","D4","A4"],a:["A3","E4","A4"]};
+const hz=n=>440*2**(({C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2})[n[0]]/12+(+n[1]-4));
+const notes=[];let len=0;
+for(const [m,mel,ch] of SONG){const c=ch.split(" ");mel.split("|").forEach((b,i)=>{let t=len;const w=b.split(" ");for(let j=0;j<w.length;j+=2){if(w[j]!=="-")notes.push([t,hz(w[j])*2,.2]);t+=+w[j+1]}const h=CH[c[i]];if(h){notes.push([len,hz(h[0])*2,.1]);for(let q=1;q<m;q++)notes.push([len+q,hz(h[1+(q-1)%2])*2,.045])}len+=m})}
+notes.sort((a,b)=>a[0]-b[0]);len+=2;
+const BEAT=.37;
+const chime=(c,out,t,f,v)=>{for(const [k,a,d] of[[1,1,1.5],[3,.16,.5],[5.4,.07,.18]]){const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}};
+const room=c=>{const m=c.createGain(),d=c.createDelay(1),f=c.createGain(),w=c.createGain();m.gain.value=.55;d.delayTime.value=.23;f.gain.value=.3;w.gain.value=.3;m.connect(c.destination);m.connect(d);d.connect(f).connect(d);d.connect(w).connect(c.destination);return m};
+let ac,out,n=0,base=0,timer=0,want=true;
+const feed=()=>{if(ac.state!=="running")return;while(1){const x=notes[n],t=base+x[0]*BEAT;if(t>ac.currentTime+.6)break;if(t>ac.currentTime-.05)chime(ac,out,Math.max(t,ac.currentTime),x[1],x[2]);if(++n===notes.length){n=0;base+=len*BEAT}}};
+const mark=()=>$("snd").setAttribute("aria-pressed",!!ac&&ac.state==="running"&&want);
+const play=()=>{if(!want||document.hidden)return;try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();out=room(ac);base=ac.currentTime+.15;ac.onstatechange=mark;timer=setInterval(feed,200)}ac.resume().then(()=>{mark();feed()}).catch(()=>{})}catch{}};
+// 一打開就試著播；瀏覽器不准的話，第一次碰到畫面時開始
+for(const e of["pointerdown","pointerup","touchend","click","keydown"])addEventListener(e,x=>{if(!x.target.closest?.("#snd")&&ac?.state!=="running")play()},{capture:true,passive:true});
+play();
+$("snd").onclick=()=>{if(ac?.state==="running"){want=false;ac.suspend()}else{want=true;play()}};
+document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():play()});
+
+// 四張牌的插畫
+const cup=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#e3b969" d="M-17-20H17C17 2 9 10 4 12V24C4 28 13 29 13 34H-13C-13 29-4 28-4 24V12C-9 10-17 2-17-20Z"/><path fill="#b98a3e" d="M6-20H17C17 2 9 10 4 12V24C4 28 13 29 13 34H2C5 20 2 12 3 10 7 2 7-8 6-20Z"/><ellipse cy="-20" rx="17" ry="4.5" fill="#fbe9c0"/></g>`;
+const coin=(x,y,r)=>{const p=[...Array(5)].map((_,i)=>{const a=(i*144-90)*Math.PI/180;return(x+r*.62*Math.cos(a)).toFixed(1)+" "+(y+r*.62*Math.sin(a)).toFixed(1)}).join("L");return `<circle cx="${x+1.5}" cy="${y+2}" r="${r}" fill="#a87631"/><circle cx="${x}" cy="${y}" r="${r}" fill="#f0cd85"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="none" stroke="#a87631" stroke-width="1.2"/><path d="M${p}Z" fill="none" stroke="#a87631" stroke-width="1.5" stroke-linejoin="round"/>`};
+const folk=(x,y,s,a,b,h,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path fill="${a}" d="M-2-46C16-46 22-14 30 48H-28C-24-6-20-46-2-46Z"/><path fill="${b}" d="M-2-46C-20-46-24-6-28 48H-8C-10 10-12-20-2-46Z"/><circle cx="2" cy="-60" r="13" fill="#f3d3bd"/><path fill="${h}" d="M10-71C-2-80-18-72-15-54-14-46-16-40-19-36-8-36-6-46-6-56-2-58 4-62 10-71Z"/></g>`;
+const arm=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>`;
+const P={
+love:`<circle cx="120" cy="120" r="52" fill="#f8dfa8" opacity=".22"/><path fill="#f0b3b0" d="M120 150C88 128 90 100 106 98c8-1 12 5 14 10 2-5 6-11 14-10 16 2 18 30-14 52Z"/>${star(62,82,8)}${star(180,82,8)}${star(120,64,9)}<path fill="#5b1d2b" d="M14 300Q120 270 226 300V345H14Z"/>${folk(62,262,1,"#fbf1e6","#dcc9b8","#4a2a22")}${folk(178,262,1,"#8fb3c9","#6690aa","#2f2024",-1)}${arm("M72 238L94 224","#fbf1e6")}${arm("M168 238L146 224","#8fb3c9")}${cup(100,206,.8)}${cup(140,206,.8)}`,
+rich:`<circle cx="70" cy="110" r="46" fill="#f8dfa8" opacity=".18"/><path fill="#4a1622" d="M150 60H212V290H150Z"/>${[0,1,2].map(i=>coin(168,92+i*56,14)+coin(196,92+i*56,14)).join("")}<path fill="#5b1d2b" d="M14 306H226V345H14Z"/>${folk(58,262,1,"#cf7780","#a9525e","#4a2a22")}<path fill="#8a5a34" d="M84 272H142V282H84ZM90 282h8v26h-8zM128 282h8v26h-8z"/>${coin(116,256,16)}${arm("M66 238L96 236","#cf7780")}<path d="M96 240L112 214" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/><rect x="102" y="204" width="24" height="12" rx="3" transform="rotate(30 114 210)" fill="#d9c9bd"/>${coin(176,316,14)}${star(48,84,8)}${star(104,120,6)}`,
+way:`<path fill="#6d3547" d="M14 250L74 170 112 226 170 150 226 236V345H14Z"/><path fill="#fbf1e6" d="M74 170l-18 24 12-3 8 8 10-6 6 2zM170 150l-21 28 13-4 9 9 11-7 11 5z"/><path fill="#e9ddd6" d="M14 318Q90 280 226 306V345H14Z"/><circle cx="162" cy="206" r="62" fill="#f8dfa8" opacity=".25"/><circle cx="162" cy="206" r="34" fill="#f8dfa8" opacity=".35"/>${folk(96,262,1.1,"#8a99a8","#667583","#cfd4d6")}<path fill="#8a99a8" d="M112 184C92 178 78 190 80 214 92 208 94 200 96 194Z"/><path d="M66 190V312" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/>${arm("M108 232L152 188","#8a99a8")}<path d="M154 180V190" stroke="#e3b969" stroke-width="3"/><path fill="#e3b969" d="M150 190h24l4 8v24l-4 6h-24l-4-6v-24z"/><path fill="#fff1c9" d="M151 198h22v22h-22z"/>${star(162,209,11,"#c8862f")}${star(50,80,9)}${star(120,62,7)}${star(196,92,10)}${star(84,122,6)}`,
+brave:`<circle cx="156" cy="100" r="38" fill="#f6dfa9"/><circle cx="142" cy="92" r="34" fill="#6a2434"/><path fill="#5d2938" d="M14 226Q70 176 130 214T226 190V345H14Z"/><path fill="#7d4153" d="M110 345C150 290 176 262 168 214L178 212C200 262 190 300 176 345Z"/>${folk(170,202,.44,"#cf7780","#a9525e","#4a2a22",-1)}<path d="M186 184V224" stroke="#8a5a34" stroke-width="3" stroke-linecap="round"/><path fill="#4a1622" d="M14 318H226V345H14Z"/>${[34,68,102,136].map(x=>cup(x,300,.72)).join("")}${[34,68,120].map((x,i)=>cup(x,[258,258,258][i],.72)).join("")}${cup(51,216,.72)}${star(60,82,9)}${star(98,130,6)}${star(212,70,6)}`
+};
+const card=k=>`<svg viewBox="0 0 240 400" role="img" aria-label="${R[k].card}的插畫"><defs><linearGradient id="fo" x2="1" y2="1"><stop stop-color="#d9ab62"/><stop offset=".45" stop-color="#fbeac4"/><stop offset="1" stop-color="#cf9f55"/></linearGradient><linearGradient id="ng" x2="0" y2="1"><stop stop-color="#4a1622"/><stop offset="1" stop-color="#8a3a4a"/></linearGradient><clipPath id="cl"><path d="M14 345V74Q120-20 226 74V345Z"/></clipPath></defs><rect width="240" height="400" rx="16" fill="url(#fo)"/><rect x="6" y="6" width="228" height="388" rx="11" fill="#3d101b"/><g clip-path="url(#cl)"><path fill="url(#ng)" d="M0 0H240V345H0Z"/>${P[k]}</g><path d="M14 345V74Q120-20 226 74V345Z" fill="none" stroke="url(#fo)" stroke-width="2.5"/>${star(26,26,8)}${star(214,26,8)}<text x="120" y="378" text-anchor="middle" fill="#f0d5a0" font-family="Noto Serif TC,serif" font-weight="700" font-size="22">${R[k].card}</text></svg>`;
+// 每題的小圖
+const QA=[
+`<path fill="#d9ab62" d="M20 82h64l8 14H12z"/><circle cx="52" cy="48" r="38" fill="#8fb3c9"/><path fill="#fbf1e6" d="M17 62a38 38 0 0 0 70 0C74 54 62 58 52 60 40 62 28 56 17 62Z"/><path fill="#3f7359" d="M52 20l17 24h-8l12 18H31l12-18h-8z"/><path fill="#2a5441" d="M52 20l17 24h-8l12 18H52z"/>${star(52,20,7,"#f8e6bd")}<g fill="#fff"><circle cx="28" cy="36" r="2"/><circle cx="76" cy="32" r="2.5"/><circle cx="24" cy="50" r="2"/><circle cx="80" cy="50" r="1.8"/></g>`,
+`<path fill="#eba5ab" d="M52 92C10 64 14 24 37 22c8 0 13 6 15 13 2-7 7-13 15-13 23 2 27 42-15 70Z"/><path d="M44 47c1-11 17-10 16 1 0 7-8 7-8 14" fill="none" stroke="#7a2e3a" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="72" r="3.2" fill="#7a2e3a"/>`,
+`<path d="M8 84L52 44" stroke="#f3d9a4" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M14 92L56 54M22 96L62 60" stroke="#f3d9a4" stroke-width="2" stroke-linecap="round" opacity=".5"/>${star(66,38,32,"#f3d9a4")}${star(66,38,14,"#fff6df")}`,
+`<path d="M52 14V96" stroke="#d9ab62" stroke-width="7" stroke-linecap="round"/><path fill="#eba5ab" d="M32 22h42l12 10-12 10H32z"/><path fill="#8fb3c9" d="M72 48H30L18 58l12 10h42z"/><path fill="#fbf1e6" d="M30 96q22-10 44 0z"/>`,
+`<path d="M44 78l-4 18h24l-4-18" fill="#b98a3e"/><ellipse cx="52" cy="46" rx="32" ry="38" fill="#e3b969"/><ellipse cx="52" cy="46" rx="25" ry="31" fill="#cfe0ea"/><path d="M38 40L52 24M40 54L66 26" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>${star(58,56,13,"#d9ab62")}`,
+`<rect x="12" y="30" width="80" height="58" rx="7" fill="#fbf1e6"/><path d="M12 84L44 58M92 84L60 58" stroke="#dcc9b8" stroke-width="3"/><path fill="#ecdccd" d="M14 32Q52 30 90 32L57 64q-5 4-10 0z"/><circle cx="52" cy="60" r="12" fill="#a8404f"/><path fill="#f8e6bd" d="M52 67c-9-6-8-13-3.500-13 2 0 3 1.500 3.500 3 .5-1.500 1.500-3 3.500-3C60 54 61 61 52 67Z"/>${star(84,20,10)}`];
+
+let s={v:"home",i:0,a:[],k:""};
+const show=v=>{s.v=v;for(const x of["home","quiz","wrap","result"])$(x).hidden=x!==v;document.body.classList.toggle("dark",v!=="result");snow(v!=="quiz"&&v!=="result");scrollTo(0,0);bar()};
+const score=a=>{const t={};for(const k of a)t[k]=(t[k]||0)+1;const m=Math.max(...Object.values(t));return[2,5,4,3,1,0].map(i=>a[i]).find(k=>t[k]===m)};
+const ask=()=>{const [q,o]=Q[s.i];$("dots").innerHTML=Q.map((_,i)=>`<i class="${i<=s.i?"on":""}"></i>`).join("");$("count").textContent=`第 ${s.i+1} 題，共 ${Q.length} 題`;$("q").textContent=q;$("qart").innerHTML=`<svg viewBox="0 0 104 104" aria-hidden="true">${QA[s.i]}</svg>`;
+ $("opts").innerHTML=o.map(([t,k])=>`<button class="opt${s.a[s.i]===k?" on":""}" data-k="${k}">${t}</button>`).join("");
+ const e=$("slide");e.classList.remove("slide");void e.offsetWidth;e.classList.add("slide");
+ $("back").textContent=s.i?"回上一題":"回首頁";show("quiz");$("q").focus({preventScroll:true})};
+// 用她自己選的答案串起整頁：接住她 → 給方向 → 卡住的地方 → 塔羅
+const SAYS={
+ love:["好的 謝謝你 聽你說完感覺好像知道該怎麼做才好\n我們會坐下來好好聊聊讓彼此更接近彼此","聽完 抽到的牌、和我目前的狀態很貼近，也覺得滿準的～目前感情狀況的確就如 牌所呈現、謝謝妳特地幫我解牌，祝假日愉快"],
+ rich:["真的欸\n感覺沒什麼花錢\n結果錢都不知道花到那邊去\n謝謝你幫忙給方向\n讓我可以知道自己該怎麼改善","我覺得聽完你的解說瞬間變得沒那麼無力了"],
+ way:["謝謝巧敲 幫我算塔羅\n讓我知道接下來該怎麼做\n妳有講到我心坎裡\n棒棒👍\n謝謝妳❤️","謝謝你的塔羅牌解說，讓我內心有方向跟定位"],
+ brave:["確實我一直停留在準備，踏出去的那一步只有一點點，我不能停在準備該有實踐行動了","突然覺得有迎來一些曙光，讓自己做這個選擇是好的，畢竟在舒適圈跳脫出去新環境對我來說本就不容易，謝謝你讓我更加確定自己的選擇沒有錯！"]};
+const LEAD=["你說，今年最遺憾的是","你說，常常在心裡問自己","你說，2027 最想解決的是","你說，現在的生活是","你說，最羨慕的人是","你說，最想聽到的是"];
+const pick=i=>Q[i][1].find(o=>o[1]===s.k)[0];
+const quote=i=>`<p class="q"><small>${LEAD[i]}</small>「${pick(i)}」</p>`;
+const mine=()=>[3,1,0,2,4,5].filter(i=>s.a[i]===s.k);
+const link=()=>{const r=R[s.k],i=mine()[0];$("line").href=$("line2").href="https://line.me/R/oaMessage/%40550gvaox/?"+encodeURIComponent(`嗨巧敲～我拆到的 2027 禮物是「${r.n}」\n我最在意的是：${pick(i)}\n我想找妳看這題：\n${r.q}`)};
+const res=k=>{s.k=k;const r=R[k],m=mine();$("art").innerHTML=card(k);$("name").textContent=r.n;$("knot").innerHTML=`<svg viewBox="-50 -36 100 78">${bow(0,0,1,"#e3b969","#b98a3e")}</svg>`;$("many").textContent=m.length;$("said").innerHTML=m.slice(0,2).sort().map(quote).join("");$("says").innerHTML=SAYS[k].map(t=>`<p>${t}</p>`).join("");$("hit").innerHTML=r.hit.split("\n").map(x=>`<span>${x}</span>`).join("");
+ $("real").innerHTML=r.q.replace("的時候","<wbr>的時候");for(const f of["card","dir","body","stuck","why","bless","say"])$(f).textContent=r[f];link();show("result");$("name").focus({preventScroll:true})};
+const gift=k=>R[k].g;
+let seen=false;
+const bar=()=>$("bar").classList.toggle("on",s.v==="result"&&!seen&&scrollY>innerHeight*.6);
+addEventListener("scroll",bar,{passive:true});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;bar()}).observe($("line"));
+document.querySelector(".gifts").onclick=()=>$("start").click();
+let busy=0;
+$("start").onclick=()=>{track("開始測驗");s.i=0;s.a=[];ask()};
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||busy)return;busy=1;s.a[s.i]=b.dataset.k;for(const x of $("opts").children)x.classList.toggle("on",x===b);setTimeout(()=>{busy=0;if(s.i<Q.length-1){s.i++;ask()}else{$("box").classList.remove("go");for(const e of $("wrap").querySelectorAll(".off"))e.classList.remove("off");show("wrap");$("ready").focus({preventScroll:true})}},280)};
+$("back").onclick=()=>{if(busy)return;if(s.i){s.i--;ask()}else show("home")};
+$("open").onclick=$("box").onclick=()=>{if(busy)return;busy=1;const k=score(s.a);track("拆到"+gift(k));$("box").classList.add("go");for(const e of $("wrap").querySelectorAll("h2,p"))e.classList.add("off");setTimeout(()=>$("flash").classList.add("on"),2000);setTimeout(()=>{busy=0;res(k);$("flash").classList.remove("on")},2700)};
+$("line").onclick=$("line2").onclick=()=>track("傳到LINE・"+gift(s.k));
+$("add").onclick=()=>track("加LINE好友");
+$("again").onclick=()=>{history.replaceState(null,"",location.pathname+location.search);show("home")};
+const route=()=>{const h=location.hash.slice(1);if(Object.hasOwn(R,h)){s.a=Q.map(()=>h);res(h)}};
+addEventListener("hashchange",route);
+const boot=d=>{if(d?.s){s=d.s;if(s.v==="quiz")ask();else if(s.v==="wrap")show("wrap");else if(s.v==="result"){res(s.k)}}else route()};
+snow(true);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+track("打開測驗");
+}
+</script>
+</body>
+</html>
