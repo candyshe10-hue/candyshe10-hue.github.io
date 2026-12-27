@@ -141,6 +141,7 @@ html,button,a,label,summary,input,select,textarea{touch-action:manipulation;-web
 button.sos{background:linear-gradient(150deg,#d43c49,#b81b2c)!important;color:#fff!important}
 .ro .bk{min-height:44px}.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}.rc{display:flex;align-items:center;gap:9px;text-align:left;padding:7px 9px;min-height:56px;min-width:0}.rc svg{flex:none;width:38px;height:38px}.rc span{min-width:0;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.rc small{display:block;font-weight:500;font-size:13px}.rc[hidden],.rg[hidden]{display:none}.rg{background:linear-gradient(145deg,var(--gl2),var(--gl));border:1px solid var(--ed);border-radius:22px;padding:14px}.rg h3{margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}#roq,#rpq,#ron1{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:50px;width:100%;padding:0 14px}
 #rod h2{margin:0 0 8px;outline:none;text-align:center}#rod>p,#rof>p:not(.lb){text-align:center;margin:0 0 14px}#rod .big{margin-top:10px;display:grid;justify-items:center;align-content:center}#rod .big small{color:inherit;opacity:.8;font-weight:500}#rod .rl{margin:12px 0}#rod .lnk{display:block;width:100%;margin:10px 0 0;min-height:48px;background:none;border:0;box-shadow:none;color:var(--mute);text-align:center}#rod .rw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}#rod .rw button{min-height:54px;justify-content:center}.rf{display:grid;justify-items:center;margin-bottom:8px}.rf svg{width:76px;height:76px}#rof .lb{margin:16px 0 8px;text-align:left}#rof .seg{grid-auto-flow:row;grid-template-columns:1fr 1fr}#rof .go{margin-top:20px}#rpq{margin-top:4px}
+.hs h3{margin:0 0 4px;font-size:16px}.hs ul{list-style:none;margin:0;padding:0}.hs li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);line-height:1.5}.hs time{color:var(--mute);font-size:14px;line-height:1.7}.hs small{display:block}#rhis{margin-top:20px;text-align:left}
 </style><script>addEventListener("message",e=>{if(e.source===parent&&e.data&&"angelTheme" in e.data){const t=e.data.angelTheme;t?document.documentElement.dataset.theme=t:delete document.documentElement.dataset.theme}});parent!==self&&parent.postMessage("angelReady","*")</script><script>try{const t=localStorage.getItem('angel-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script><style id="glass">
 :root[data-theme=light]{color-scheme:light!important}:root[data-theme=dark]{color-scheme:dark!important}
 :root{--edge:light-dark(#ffffffe6,#ffe6cf40);--solid:light-dark(#fffaf3,#2c1a36);--rim:inset 0 1.5px 0 light-dark(#fff,#ffe9d680),inset 1.5px 0 0 light-dark(#ffffffb3,#ffe9d62e),inset 0 -14px 22px -16px light-dark(#ffffffd9,#ffb98a4d),inset 0 -1px 0 light-dark(#ffffff99,#ffe9d626);--lift:0 1px 2px light-dark(#6b34201a,#0006),0 16px 32px -14px light-dark(#6b342059,#000c);--ring:0 0 0 1px light-dark(#8a4a3a1f,#0005);--sheen:linear-gradient(118deg,light-dark(#ffffffc4,#ffe9d63d) 0,light-dark(#ffffff66,#ffe9d614) 26%,light-dark(#ffffffa3,#ffe9d629) 26.3%,light-dark(#ffffff59,#ffe9d60d) 58%,light-dark(#ffffff94,#ffe9d621) 100%);--gold:linear-gradient(180deg,#ffe9a0,#f8c95a 52%,#eab03a);--gsh:inset 0 1.5px 0 #fffc,inset 0 -1px 0 #8a5a0040,0 6px 16px -8px light-dark(#9a5a00a6,#000c);--gink:#33182c;--mute:light-dark(#67475a,#d9c0c9)}
@@ -378,6 +379,7 @@ const HALL=[['大山',12],['阿強',10],['小宇',4],['雅雅',3],['佳佳',2],[
 const DB={
 '星等':[['姓名','成為小天使的人','來源'],...HALL.flatMap(([n,c])=>Array.from({length:c},(_,i)=>[n,'以前的學員'+(i+1),'以前陪過的']))],
 '人員':[['姓名','角色','上層','代碼','專屬連結','可以接嗎','','每人最多陪幾位','LINE','LINE登入','停用'],...PEOPLE.map((p,i)=>[...p,K(i),'',p[1]==='小天使'?(p[0]==='怡君'?'先休息':'可以'):'不主動排','',i?'':'3',['天使長','大天使'].includes(p[1])?'demo-line':'','U',''])],
+'名單異動':[['時間','改的人','名字','改了什麼'],[day(-9)+' 20:10:00','阿強','建宏','從阿翔換到佳佳底下'],[day(-3)+' 12:30:00','阿強','學員 阿凱','從思思換給建宏陪'],[day(-1)+' 21:05:00','大山','怡君','先休息，不排新學員']],
 '配對':[['編號','學員','梯次','期別','小天使','搭檔','停用','下一梯意願','建議小天使','建議理由','分配狀態','確認的人','確認時間','學員LINE','下課日','完課','陪過','介紹人','介紹人LINE'],
 P('P1','學員 小安','進行中','本梯','小美','阿明'),P('P2','學員 阿哲','進行中','本梯','阿明','小美'),P('P3','學員 小婷','進行中','本梯','心怡','建宏'),P('P4','學員 阿凱','進行中','本梯','建宏','心怡'),P('P5','學員 小雨','進行中','本梯','欣欣','柏宇'),P('P6','學員 阿德','進行中','本梯','柏宇','欣欣'),P('P14','學員 阿樂','進行中','本梯','小美','阿明'),P('P15','學員 小雯','進行中','本梯','心怡','建宏'),P('P19','學員 小光','進行中','本梯','佳佳'),P('P7','學員 小晴','上一梯','上一梯','思思'),
 P('P8','新生 小芸','下一梯','下一梯','','','小美','都住台北、同性、差 2 歲'),P('P9','新生 阿軒','下一梯','下一梯','','','阿明','都住桃園、同性、差 6 歲'),P('P10','新生 小琪','下一梯','下一梯','','','心怡','都住台北、同性、差 1 歲'),P('P11','新生 小花','下一梯','下一梯','','','思思','都住台北、同性、差 4 歲'),P('P12','新生 阿承','下一梯','下一梯','','','柏宇','都住桃園、同性、差 4 歲'),P('P13','新生 小羽','下一梯','下一梯'),P('P16','新生 小米','下一梯','下一梯','建宏','','建宏','都住桃園、同性、差 2 歲'),
@@ -413,7 +415,7 @@ const SpreadsheetApp={getActiveSpreadsheet:()=>({getSheetByName:sh}),flush(){}},
  * 太陽小天使回報系統。資料都在這份試算表，手機頁面用每個人的專屬連結打開。
  * @OnlyCurrentDoc
  */
-const T = { people: '人員', pairs: '配對', events: '活動', reports: '回報', plans: '陪同', minds: '練心', leads: '帶領', lv2: '聊二階', steps: '小步', tels: '通話', swaps: '換人', stars: '星等', care: '關心', posts: '任務廣播', acks: '回應', pics: '照片', came: '參與' }, PIC_FILE = '照片檔', LINE_PIC = 'LINE頭貼';
+const T = { people: '人員', pairs: '配對', events: '活動', reports: '回報', plans: '陪同', minds: '練心', leads: '帶領', lv2: '聊二階', steps: '小步', tels: '通話', swaps: '換人', stars: '星等', care: '關心', posts: '任務廣播', acks: '回應', pics: '照片', came: '參與', log: '名單異動' }, PIC_FILE = '照片檔', LINE_PIC = 'LINE頭貼';
 const HEAD = ['關懷部部長', '管理者'], TOP = '顧問';
 function all_(me) { return me['角色'] === TOP || HEAD.indexOf(me['角色']) >= 0; }
 function deal_(people, me) { return HEAD.indexOf(me['角色']) >= 0 || (me['角色'] === TOP && !people.some(p => HEAD.indexOf(p['角色']) >= 0)); }
@@ -909,8 +911,30 @@ function view0_(d, me) {
     fresh: deal ? d.pairs.filter(p => formal_(p)).map(p => ({ k: p.k, q: d.people.find(q => q['姓名'] === p.k) })).filter(x => x.q && x.q['角色'] === '小天使' && !d.pairs.some(p => p.a === x.k)).map(x => ({ n: x.k, url: x.q['專屬連結'] })) : [],
     minds: d.minds.filter(m => m.a === me['姓名'] || admin || low[m.a]).map(bare_),
     leads: lead ? d.leads.filter(l => l.by === me['姓名'] || admin || low[l.by]).map(bare_) : [],
-    ros: admin ? ros_(d) : null,
+    ros: admin ? ros_(d) : null, hist: admin ? hist_() : null,
     assign: admin ? assign_(d, me, low, room) : null };
+}
+/* ---------- 歷史紀錄：分配、換人、調整名單 ---------- */
+const HIST_MAX = 100;
+function log_(me, n, t) { if (vals_(T.log)) add_(T.log, { '時間': now_(), '改的人': text_(me['姓名'], 60), '名字': text_(n, 60), '改了什麼': text_(t, 200) }); }
+function hist_() {
+  const l = vals_(T.log) ? rows_(T.log).map(r => ({ at: r['時間'], by: r['改的人'], n: r['名字'], t: r['改了什麼'], ms: ms_(r['時間']) })) : [];
+  rows_(T.pairs).forEach(p => { const ms = ms_(p['確認時間']); if (ms && p['小天使'] && !l.some(x => x.n === p['學員'] && Math.abs(x.ms - ms) < 6e4)) l.push({ at: p['確認時間'], by: p['確認的人'], n: p['學員'], t: '給' + p['小天使'] + '陪', ms: ms }); });
+  const why = {}; rows_(T.pairs).forEach(p => { if (p['建議理由'] && p['建議小天使']) why[p['學員'] + '|給' + p['建議小天使'] + '陪'] = p['建議理由']; });
+  return l.filter(x => x.ms).sort((a, b) => b.ms - a.ms).slice(0, HIST_MAX).map(x => ({ d: day_(x.at), h: (String(x.at).match(/\d+:\d+/) || [''])[0], by: x.by, n: x.n, t: x.t, w: why[x.n + '|' + x.t] || '' }));
+}
+function said2_(d, x) {
+  const p = d.people.find(p => p['姓名'] === x.n), k = d.pairs.find(p => p.id === x.id), hand = x.hand ? '，底下的人交給' + x.hand : '';
+  if (x.do === 'kid') return k && k.a !== x.to ? [k.k, k.a ? '從' + k.a + '換給' + x.to + '陪' : '給' + x.to + '陪'] : null;
+  if (x.do === 'kout') return [k.k, '先不陪了' + (k.a ? '，原本是' + k.a + '在陪' : '')];
+  if (x.do === 'kback') return [(rows_(T.pairs).find(q => q['編號'] === x.id) || {})['學員'], '回來了'];
+  if (x.do === 'back') return [x.n, '回到名單'];
+  if (x.do === 'add') return [String(x.n).trim(), x.role === '學員' ? '加進名單，給' + x.to + '陪' : '加進名單，' + x.role + (x.to ? '，' + x.to + '帶' : '')];
+  if (x.do === 'up') return [x.n, (p['上層'] ? '從' + p['上層'] : '') + '換到' + x.to + '底下'];
+  if (x.do === 'role') return [x.n, '從' + p['角色'] + '換成' + x.role + (x.to ? '，' + x.to + '帶' : '') + hand];
+  if (x.do === 'can') return [x.n, x.v ? '可以再接新學員' : '先休息，不排新學員'];
+  if (x.do === 'out') return [x.n, '離開名單' + hand];
+  return null;
 }
 /* ---------- 調整名單：只有部長、顧問 ---------- */
 const UPOF_ = { '小天使': '大天使', '大天使': '天使長' };
@@ -1278,6 +1302,7 @@ function api(key, action, x) {
       else {
         if (!a.pick.some(q => q.n === x.a)) throw new Error('這位小天使現在不能再接了，請換一位。');
         set_(T.pairs, p._row, '小天使', text_(x.a, 60));
+        log_(me, p.k, '給' + x.a + '陪');
         set_(T.pairs, p._row, '分配狀態', '已確認');
         set_(T.pairs, p._row, '確認的人', text_(me['姓名'], 60));
       }
@@ -1288,7 +1313,9 @@ function api(key, action, x) {
       ['小天使', '分配狀態', '確認的人', '確認時間'].forEach(k => set_(T.pairs, p._row, k, ''));
     } else if (action === 'roster') {
       if (!admin) throw new Error('調整名單由關懷部部長和顧問來做。');
+      const said = said2_(d, x);
       link = roster_(d, me, x) || null;
+      if (said) log_(me, said[0], said[1]);
     } else if (action === 'relink') {
       const p = d.people.find(q => q['姓名'] === x.n);
       if (!p || p === me || p['角色'] === TOP || !(admin || below_(d.people, me['姓名'])[x.n])) throw new Error('這位不在你的名單裡，畫面已更新。');
@@ -1665,6 +1692,9 @@ ${D.kids.length?`<div class="p" id="dig" style="margin-top:28px"><h3>這兩個�
 ${done.length?`<details class="line" id="old"><summary><span><b>我回過的</b></span></summary><div>${done.map(card).join('')}</div></details>`:''}</div>`};
 const digest=()=>{const from=new Date(Date.parse(D.today)-61*864e5).toISOString().slice(0,10),ks=D.kids.filter(p=>!p.end||p.r.some(r=>r.at>=from));return`${D.me.n} 關懷整理（${md(from)}～${md(D.today)}）\n陪伴中 ${ks.filter(p=>!p.end).length} 位\n\n`+ks.map(p=>{const r=p.r.filter(r=>r.at>=from),s=r.filter(r=>r.s).at(-1),m=r.filter(r=>r.self).at(-1),q=r.filter(r=>r.help&&!r.re).length;return`${p.a} 陪 ${p.k}：走過 ${p.n}／11 站，陪同 ${r.filter(r=>r.w==='together').length} 次${q?'，需要幫忙':''}${s?`\n　${s.w==='no'?'':'故事：'}${s.s}`:''}${(()=>{const q=minds(p.a).at(-1),l=leadOf(p.a);return(q?`\n　${p.a}發現自己常常會：${q.see}\n　下次想做：${q.next}`:m?`\n　看見自己：${m.self}`:'')+(l?`\n　${l.by}的帶領：${l.how}`:'')})()}`}).join('\n')};
 const gNow=()=>{const A=D.assign,x=A.todo.find(t=>t.id===U.gv)||A.done.find(t=>t.id===U.gv);if(x)return x;U.gp='';U.gv='';const t=A.todo[0];if(!t||U.gz)return null;U.gv=t.id;if(t.sug&&!t.back&&!t.full&&A.pick.some(q=>q.n===t.sug))U.gp=t.sug;return t};
+const histRow=(x,one)=>`<li${one?' class="one1"':''}><time>${one?md(x.d):E(x.h)}</time><span>${one?'':`<b>${E(x.n)}</b> `}${E(x.t)}${x.w?`<small>原因：${E(x.w)}</small>`:''}${x.by?`<small>${x.by==='系統自動'?'系統自動排的':E(x.by)+'改的'}</small>`:''}</span></li>`,
+hist=()=>{const l=D.hist;if(!l)return'';const g=[];for(const x of l){const z=g.at(-1);z&&z.d===x.d?z.l.push(x):g.push({d:x.d,l:[x]})}return`<details class="line" id="ghist"><summary><span><b>歷史紀錄</b><small>${l.length?'誰分給誰、什麼時候換的':'還沒有紀錄'}</small></span></summary><div>${g.length?g.map(x=>`<div class="hs"><h3>${x.d===D.today?'今天':`${x.d.slice(0,4)===D.today.slice(0,4)?'':x.d.slice(0,4)+'/'}${md(x.d)}（${wd(x.d)}）`}</h3><ul>${x.l.map(y=>histRow(y)).join('')}</ul></div>`).join(''):'<p>之後分配或換人，就會記在這裡。</p>'}</div></details>`},
+histOf=n=>{const l=(D.hist||[]).filter(x=>x.n===n).slice(0,5);return l.length?`<div class="hs" id="rhis"><h3>之前怎麼換的</h3><ul>${l.map(x=>histRow(x,1)).join('')}</ul></div>`:''};
 const give=()=>{const A=D.assign,s=gNow(),ok=new Set(A.pick.map(q=>q.n)),HD=['關懷部部長','管理者','顧問'],mv=A.done;
 const lineOf=p=>{let q=p,c=0;while(q&&c++<9){if(D.admin?q.role==='天使長':q.role==='大天使')return q.n;q=D.team.find(x=>x.n===q.up)}return D.me.n};
 const tile=p=>{const ks=kidsOf(p.n).filter(k=>!mv.some(x=>x.id===k.id)),o=ks.filter(k=>k.old).length,nw=mv.filter(x=>x.a===p.n),can=s&&ok.has(p.n)&&s.a!==p.n,on=can&&U.gp===p.n,rest=p.can==='先休息';
@@ -1676,7 +1706,7 @@ $('give').innerHTML=`<div class="all">${mybdg('bgg')}<h1>${A.todo.length?`${A.to
 ${A.todo.length?`<div><div class="gtray">${A.todo.map(t=>`<button type="button" class="gn" data-gs="${t.id}" aria-pressed="${!!s&&s.id===t.id}">${E(t.k)}</button>`).join('')}</div>${s&&!s.a?`<p class="m" style="margin-top:8px">${E(s.ep)}${s.back?`，${D.deal?'之前':'部長'}沒有找到合適的人`:s.full?`，${E(s.sug)}現在不能再接了`:s.sug?'':'，還沒有建議人選'}</p>${D.admin&&!D.next?'':`<button type="button" class="link" data-back="${s.id}">${D.next?'請'+E(D.next)+'幫忙選':'我這線沒有合適的'}</button>`}`:''}</div>`:''}
 ${L}${bar}
 ${A.wait.length?`<div><h2>${D.deal||!D.admin?'等天使長確認':'等下面確認'}</h2>${A.wait.map(x=>`<div class="p" style="grid-template-columns:1fr auto;align-items:center"><span><b>${E(x.n)}</b>，還有 ${x.c} 位</span><button data-remind="${E(x.n)}" data-c="${x.c}" data-h="${x.h||''}">複製提醒</button></div>`).join('')}</div>`:''}
-${(A.all||[]).length?`<details class="line" id="gall"><summary><span><b>還沒分配的新生</b><small>全部 ${A.all.length} 位</small></span></summary><div>${A.all.map(x=>`<div class="p"><span><b>${E(x.k)}</b>${x.sug?`，建議給 ${E(x.sug)}`:'，還沒有建議人選'}</span><small>${E(x.ep)}，等${x.who===D.me.n?'你':E(x.who)}確認</small></div>`).join('')}</div></details>`:''}${(A.soon||[]).length?`<details class="line" id="gsoon"><summary><span><b>還沒下課的新生</b><small>${A.soon.reduce((n,x)=>n+x.c,0)} 位，上完課就自動排</small></span></summary><div>${A.soon.map(x=>`<p><b>${E(x.ep)}</b> ${x.c} 位，${x.d?`${+x.d.slice(5,7)}/${+x.d.slice(8)} ${x.d<=D.today?'已下課，等確認上完課':'下課'}`:'下課日還沒填'}</p>`).join('')}</div></details>`:''}</div>`};
+${(A.all||[]).length?`<details class="line" id="gall"><summary><span><b>還沒分配的新生</b><small>全部 ${A.all.length} 位</small></span></summary><div>${A.all.map(x=>`<div class="p"><span><b>${E(x.k)}</b>${x.sug?`，建議給 ${E(x.sug)}`:'，還沒有建議人選'}</span><small>${E(x.ep)}，等${x.who===D.me.n?'你':E(x.who)}確認</small></div>`).join('')}</div></details>`:''}${(A.soon||[]).length?`<details class="line" id="gsoon"><summary><span><b>還沒下課的新生</b><small>${A.soon.reduce((n,x)=>n+x.c,0)} 位，上完課就自動排</small></span></summary><div>${A.soon.map(x=>`<p><b>${E(x.ep)}</b> ${x.c} 位，${x.d?`${+x.d.slice(5,7)}/${+x.d.slice(8)} ${x.d<=D.today?'已下課，等確認上完課':'下課'}`:'下課日還沒填'}</p>`).join('')}</div></details>`:''}${hist()}</div>`};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-gs],[data-ga],[data-gok],[data-gx]');if(!b||busy)return;const d=b.dataset,A=D.assign;
 if(d.gs){U.gz=0;U.gp='';U.gv=U.gv===d.gs&&A.done.some(x=>x.id===d.gs)?'':d.gs;if(!U.gv)U.gz=1;const t=A.todo.find(x=>x.id===d.gs);if(t&&t.sug&&!t.back&&!t.full&&A.pick.some(q=>q.n===t.sug))U.gp=t.sug;return draw()}
 if(d.ga){U.gp=d.ga;return draw()}
@@ -1729,7 +1759,7 @@ if(t==='天使長')put('',...[rl(t).map(p=>rchip(p.n,`data-rn="${E(p.n)}"`,`帶 
 else if(t==='學員'){for(const p of D.ros.k)if(!rP(p.a))put('',rchip(p.k,`data-rk="${E(p.id)}"`));for(const a of D.team)for(const p of rks(a.n))put(a.n,rchip(p.k,`data-rk="${E(p.id)}"`))}
 else{const ok=p=>(rP(p.up)||{}).role===RUP[t],one=p=>rchip(p.n,`data-rn="${E(p.n)}"`,t==='大天使'?`帶 ${rls(p.n).length} 位`:(p.can==='可以'?'':'先休息，')+(rks(p.n).length?`陪 ${rks(p.n).length} 位`:'還沒有學員'));for(const p of rl(t))if(!ok(p))put('',one(p));for(const u of rl(RUP[t]))for(const p of rls(u.n))if(p.role===t)put(u.n,one(p))}
 const out=t==='學員'?D.ros.ko.map(p=>rchip(p.k,`data-rkb="${E(p.id)}"`,'請他回來')):D.ros.out.filter(p=>p.role===t).map(p=>rchip(p.n,`data-rb="${E(p.n)}"`,'請他回來'));
-$('who').innerHTML=`<div class="tw ro"><button type="button" class="bk" data-ro="">回傘下圖</button><h1>調整名單</h1><p>點一個人，就可以調整 👆</p><div class="tc" role="group" aria-label="看哪一種身分">${RT.map(x=>`<button type="button" data-ro="${x}" aria-pressed="${x===t}">${x}</button>`).join('')}</div><input id="roq" type="search" placeholder="找名字" aria-label="找名字" autocomplete="off" value="${E(U.rq||'')}">${[...G].map(([u,h])=>t==='天使長'?`<div class="rg"><div class="rl">${h.join('')}</div></div>`:rGrp(u?E(u):no,u?(t==='學員'?`陪 ${h.length} 位`:`帶 ${h.length} 位`):`${h.length} 位`,h.join(''))).join('')}<p id="ron" hidden>這裡沒有這個名字，看看別的身分 😊</p>${t==='學員'&&D.ros.soon?`<p class="m">還有 ${D.ros.soon} 位新生還沒上完課，上完就會出現在這裡。</p>`:''}<button type="button" class="big" data-radd>＋ 加一位${t}</button>${out.length?`<details class="line" id="rout"><summary><span><b>離開名單的人</b><small>${out.length} 位</small></span></summary><div><div class="rl">${out.join('')}</div></div></details>`:''}</div>`;rFind()},
+$('who').innerHTML=`<div class="tw ro"><button type="button" class="bk" data-ro="">回傘下圖</button><h1>調整名單</h1><p>點一個人，就可以調整 👆</p><div class="tc" role="group" aria-label="看哪一種身分">${RT.map(x=>`<button type="button" data-ro="${x}" aria-pressed="${x===t}">${x}</button>`).join('')}</div><input id="roq" type="search" placeholder="找名字" aria-label="找名字" autocomplete="off" value="${E(U.rq||'')}">${[...G].map(([u,h])=>t==='天使長'?`<div class="rg"><div class="rl">${h.join('')}</div></div>`:rGrp(u?E(u):no,u?(t==='學員'?`陪 ${h.length} 位`:`帶 ${h.length} 位`):`${h.length} 位`,h.join(''))).join('')}<p id="ron" hidden>這裡沒有這個名字，看看別的身分 😊</p>${t==='學員'&&D.ros.soon?`<p class="m">還有 ${D.ros.soon} 位新生還沒上完課，上完就會出現在這裡。</p>`:''}<button type="button" class="big" data-radd>＋ 加一位${t}</button>${out.length?`<details class="line" id="rout"><summary><span><b>離開名單的人</b><small>${out.length} 位</small></span></summary><div><div class="rl">${out.join('')}</div></div></details>`:''}${hist()}</div>`;rFind()},
 rFind=()=>{const q=(U.rq||'').trim();let n=0;document.querySelectorAll('#who .rg').forEach(g=>{let c=0,w=q&&(g.querySelector('h3')||{textContent:''}).textContent.includes(q);g.querySelectorAll('.rc').forEach(b=>{const y=!q||w||b.textContent.includes(q);b.hidden=!y;c+=y});g.hidden=!c;n+=c});const e=$('ron');if(e)e.hidden=!!n||!q};
 let R=null;
 const rBtn=(d,t,s='',c='')=>`<button type="button" class="big ${c}" data-rd="${d}">${t}${s?`<small>${s}</small>`:''}</button>`,rNo='<button type="button" class="lnk" data-rd="x">先不要</button>',
@@ -1737,8 +1767,8 @@ rPick=(l,s)=>l.length?`<div class="rl">${l.map(p=>rchip(p.n,`data-rp="${E(p.n)}"
 rDo=()=>{const x={...R.x},k=R.id?rK(R.id):0,n=R.n?E(R.n):k?E(k.k):'';return x.do==='kid'?[`把${n}交給${E(x.to)}陪？`,k.a?'走過的站都會留著，新的小天使先認識他，再接著陪。':'他打開連結就會看到。']:x.do==='kout'?[`${n}先不陪了嗎？`,'紀錄都會留著，之後可以請他回來。']:x.do==='up'?[`把${n}換到${E(x.to)}底下？`,'他底下的人和學員會跟著他。']:x.do==='role'?[`把${n}換成${x.role}？`,[x.hand?`底下的人交給${E(x.hand)}。`:'',x.to?`他會在${E(x.to)}底下。`:'','他的學員還是他陪。'].join('')]:x.do==='out'?[`讓${n}先離開名單？`,(x.hand?`底下的人交給${E(x.hand)}。`:'')+'紀錄都會留著，之後可以請他回來。']:x.do==='can'?[x.v?`${n}可以再接新學員了？`:`讓${n}先休息？`,x.v?'排新生的時候，就會看到他。':'現在的學員照樣陪，先不排新的給他。']:x.do==='back'||x.do==='kback'?[`請${E(R.t)}回來？`,'之前的紀錄都還在。']:['','']},
 rNext=()=>{const x=R.x,p=R.n?rP(R.n):0;if((x.do==='role'||x.do==='out')&&rls(R.n).length&&!x.hand)R.s='hand';else if((x.do==='role'&&RUP[x.role]||x.do==='up')&&!x.to)R.s='up';else if(x.do==='kid'&&!x.to)R.s='kid';else R.s='ok';rDraw()},
 rDraw=()=>{const d=$('rod'),p=R.n?rP(R.n):0,k=R.id?rK(R.id):0,x=R.x,cnt=q=>q.role==='小天使'||rks(q.n).length?`陪 ${rks(q.n).length} 位`:'',face=n=>`<div class="rf">${facePic(n)}</div>`;let h='';
-if(R.s==='menu'&&p){const l=rls(p.n).length,c=rks(p.n).length;h=`${face(p.n)}<h2 id="rot">${E(p.n)}</h2><p class="m">${p.role}${RUP[p.role]?`，${rP(p.up)?E(p.up)+'帶':'還沒有人帶'}`:''}${l?`，底下 ${l} 位`:''}${c?`，陪 ${c} 位學員`:''}</p>${RUP[p.role]?rBtn('up',`換一位${RUP[p.role]}帶`):''}${rBtn('role','換身分')}${p.role==='小天使'?p.can==='可以'?rBtn('rest','先休息','不排新的學員給他'):rBtn('can','可以再接新學員'):''}${rBtn('out','離開名單')}${rNo}`}
-else if(R.s==='menu')h=`${face(k.k)}<h2 id="rot">${E(k.k)}</h2><p class="m">${k.a?`現在是${E(k.a)}在陪`:'還沒有小天使'}</p>${rBtn('kid',k.a?'換一位小天使陪':'選一位小天使陪')}${rBtn('kout','先不陪了')}${rNo}`;
+if(R.s==='menu'&&p){const l=rls(p.n).length,c=rks(p.n).length;h=`${face(p.n)}<h2 id="rot">${E(p.n)}</h2><p class="m">${p.role}${RUP[p.role]?`，${rP(p.up)?E(p.up)+'帶':'還沒有人帶'}`:''}${l?`，底下 ${l} 位`:''}${c?`，陪 ${c} 位學員`:''}</p>${RUP[p.role]?rBtn('up',`換一位${RUP[p.role]}帶`):''}${rBtn('role','換身分')}${p.role==='小天使'?p.can==='可以'?rBtn('rest','先休息','不排新的學員給他'):rBtn('can','可以再接新學員'):''}${rBtn('out','離開名單')}${histOf(p.n)}${rNo}`}
+else if(R.s==='menu')h=`${face(k.k)}<h2 id="rot">${E(k.k)}</h2><p class="m">${k.a?`現在是${E(k.a)}在陪`:'還沒有小天使'}</p>${rBtn('kid',k.a?'換一位小天使陪':'選一位小天使陪')}${rBtn('kout','先不陪了')}${histOf(k.k)}${rNo}`;
 else if(R.s==='role')h=`<h2 id="rot">${E(p.n)}要換成什麼身分？</h2>${RT.slice(0,3).filter(r=>r!==p.role).map(r=>rBtn('r:'+r,r)).join('')}${rNo}`;
 else if(R.s==='kids')h=`<h2 id="rot">${E(p.n)}還在陪 ${rks(p.n).length} 位學員</h2><p>先幫他們換小天使，再讓他離開名單。點一位 👇</p><div class="rl">${rks(p.n).map(q=>rchip(q.k,`data-rk="${E(q.id)}"`)).join('')}</div>${rNo}`;
 else if(R.s==='hand')h=`<h2 id="rot">${E(p.n)}底下有 ${rls(p.n).length} 位，先交給誰？</h2>${rPick(rl(p.role).filter(q=>q.n!==p.n),q=>`帶 ${rls(q.n).length} 位`)}${rNo}`;
