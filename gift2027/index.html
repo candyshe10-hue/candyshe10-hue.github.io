@@ -396,7 +396,7 @@ let busy=0;
 $("start").onclick=()=>{track("開始測驗");s.i=0;s.a=[];ask()};
 $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||busy)return;busy=1;s.a[s.i]=b.dataset.k;for(const x of $("opts").children)x.classList.toggle("on",x===b);setTimeout(()=>{busy=0;if(s.i<Q.length-1){s.i++;ask()}else{$("box").classList.remove("go");for(const e of $("wrap").querySelectorAll(".off"))e.classList.remove("off");show("wrap");$("ready").focus({preventScroll:true})}},280)};
 $("back").onclick=()=>{if(busy)return;if(s.i){s.i--;ask()}else show("home")};
-$("open").onclick=$("box").onclick=()=>{if(busy)return;busy=1;const k=score(s.a);track("拆到"+gift(k));$("box").classList.add("go");for(const e of $("wrap").querySelectorAll("h2,p"))e.classList.add("off");setTimeout(()=>$("flash").classList.add("on"),2000);setTimeout(()=>{busy=0;res(k);$("flash").classList.remove("on")},2700)};
+$("open").onclick=$("box").onclick=()=>{if(busy)return;busy=1;const k=score(s.a);track("拆到"+gift(k));track("選項｜"+s.a.map((x,i)=>i+1+gift(x)).join("・"));$("box").classList.add("go");for(const e of $("wrap").querySelectorAll("h2,p"))e.classList.add("off");setTimeout(()=>$("flash").classList.add("on"),2000);setTimeout(()=>{busy=0;res(k);$("flash").classList.remove("on")},2700)};
 $("line").onclick=$("line2").onclick=()=>track("傳到LINE・"+gift(s.k));
 $("add").onclick=()=>track("加LINE好友");
 $("again").onclick=()=>{history.replaceState(null,"",location.pathname+location.search);show("home")};
