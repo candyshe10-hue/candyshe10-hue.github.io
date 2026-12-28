@@ -163,8 +163,8 @@ select{appearance:none;width:100%;min-height:54px;padding:8px 22px 8px 12px;bord
     <h3 class="pre" id="bh"></h3>
     <p class="pre" id="bt"></p>
     <ul class="list" id="list"></ul>
-    <a class="line" id="line" target="_blank" rel="noopener">想找巧敲看完整星盤</a>
-    <p class="h">文字已經幫你打好，在 LINE 按送出我才會收到<br>我會先聽你說說現在的狀況，再告訴你怎麼進行和費用<br>還沒加好友？<a href="https://line.me/R/ti/p/@550gvaox" target="_blank" rel="noopener">先加巧敲的 LINE</a></p>
+    <a class="line" id="line" target="_blank" rel="noopener">把我的狀況告訴巧敲</a>
+    <p class="h">開頭已經幫你打好，在 LINE 接著寫完再送出<br>我會先聽你說說現在的狀況，再告訴你怎麼進行和費用<br>還沒加好友？<a href="https://line.me/R/ti/p/@550gvaox" target="_blank" rel="noopener">先加巧敲的 LINE</a></p>
   </div></div>
   <div class="foot"><div class="in">
     <button class="lnk" id="again">再看一次，或幫朋友看</button>
@@ -275,7 +275,7 @@ const result=()=>{const k=(asc+6)%12,r=R[k],f=F[feel];
  $("bh").textContent=f[1];$("bt").textContent=f[2];
  $("near").hidden=near==null;
  if(near!=null){const o=near;$("near").innerHTML=`你的出生時間很靠近兩個上升星座的交界，差幾分鐘就可能變成上升${S[o]}<br><button>也看看第七宮${S[(o+6)%12]}</button>`;$("near").querySelector("button").onclick=()=>{near=asc;asc=o;result()}}
- $("line").href=LINE(`巧敲～我剛看完免費的第七宮探索\n我的第七宮在${S[k]}（上升${S[asc]}）\n我最近的感情：${f[0]}\n我想了解自己的完整星盤❤️`);
+ $("line").href=LINE(`巧敲～我剛看完免費的第七宮探索\n我的第七宮在${S[k]}（上升${S[asc]}）\n我最近的感情：${f[0]}\n我現在最想知道的是：`);
  track("看結果｜"+S[k]);track("感情狀況｜"+f[0]);show("res")};
 $("line").onclick=()=>track("點 LINE");
 $("again").onclick=()=>{near=null;show("home")};
