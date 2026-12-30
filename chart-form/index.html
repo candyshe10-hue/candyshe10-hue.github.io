@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星盤流年資料表</title>
+<meta name="description" content="填好出生資料和想看的方向，巧敲就可以開始幫你看星盤。">
+<meta property="og:title" content="星盤流年資料表">
+<meta property="og:description" content="填好出生資料和想看的方向，巧敲就可以開始幫你看星盤。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f0e7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f4f0e7;color:#43292f;font:500 18px/1.75 "Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;padding:26px 22px 60px}
+h1,h2,p{margin:0}
+h1,h2{font-weight:900;line-height:1.35;color:#d03e70;background:url(img/ink.jpg) 0 0/400px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{font-size:clamp(32px,9vw,40px);margin:10px 0}h2{font-size:clamp(28px,8vw,34px)}h2:focus{outline:0}
+.brand{font-weight:900;color:#c2356a}.brand img{width:30px;height:30px;vertical-align:-8px;margin-right:6px}
+.s{color:#7a5660;font-size:16px}
+fieldset,.f{border:0;margin:0;padding:26px 0 32px;background:url(img/rule.png) center bottom/100% 15px no-repeat}
+.last{background:none}
+legend,.f>label{display:block;padding:0;font-weight:900;font-size:21px;line-height:1.5}
+fieldset legend{float:left;width:100%}legend+*{clear:both}
+.r{display:grid;gap:10px;margin-top:12px}.r3{grid-template-columns:1.25fr 1fr 1fr;gap:4px}.r2{grid-template-columns:1.7fr 1fr}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],select,textarea{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:58px;margin:0;border:20px solid transparent;border-width:14px 16px;border-image:url(img/box.png) 45 fill/22px;background:none;border-radius:16px;padding:0;font-size:17px;line-height:30px}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c2356a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right center/11px;background-origin:content-box;padding-right:14px;text-overflow:ellipsis;cursor:pointer}
+.r3 select{border-left-width:14px;border-right-width:12px;background-size:9px;padding-right:11px;font-size:16px}
+option{color:#43292f;background:#fff}
+textarea{min-height:140px;resize:none}
+::placeholder{color:#7a5660;opacity:1}
+#pt{margin-top:12px}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;margin-top:14px;cursor:pointer;line-height:1.5}
+.ck input{flex:none;width:26px;height:26px;margin:0;accent-color:#d03e70}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.dirs label{position:relative;display:flex;align-items:center;justify-content:center;min-height:62px;font-weight:900;cursor:pointer;background:url(img/box.png) center/100% 100% no-repeat}
+.dirs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dirs label:has(:checked){background-image:url(img/btn.png);color:#43161f}
+.dirs label:has(:focus-visible){outline:3px solid #d03e70;outline-offset:3px;border-radius:16px}
+:focus-visible{outline:3px solid #d03e70;outline-offset:3px}
+.e{color:#a81f45;font-weight:900;font-size:16px;margin-top:10px}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;margin-top:14px;padding:10px 18px;border:0;border-radius:18px;background:url(img/btn.png) center/100% 100% no-repeat;color:#43161f;font-weight:900;font-size:19px;text-decoration:none;cursor:pointer}
+.b.line{background-image:url(img/btn-line.png);color:#fff}
+.b.sub{background-image:url(img/box.png)}
+.lnk{display:block;margin:22px auto 0;min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:5px;font-size:16px;cursor:pointer}
+dl{margin:18px 0 8px}dl div{padding:12px 0 24px;background:url(img/rule.png) center bottom/100% 13px no-repeat}
+dt{font-size:15px;color:#7a5660}dd{margin:0;font-weight:900;font-size:19px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+.h{margin-top:12px;font-size:15px;text-align:center;color:#7a5660}.h a{color:#43292f}
+</style>
+</head>
+<body><main>
+<p class="brand"><img src="img/heart.png" alt="">巧敲塔羅</p>
+<form id="form" novalidate>
+  <h1>你的星盤流年資料</h1>
+  <p>為了更精準地解讀你的星盤，我需要你的出生資料。</p>
+  <p style="margin-top:12px">如果有特別想看的事情，也幫我寫下來，我在看的時候會特別幫你著重這個部分。</p>
+  <div class="f"><label for="name">你的 LINE 名字</label><div class="r"><input type="text" id="name" maxlength="30" autocomplete="off" aria-describedby="e-name"></div><p class="e" id="e-name" hidden></p></div>
+  <fieldset><legend>出生年月日</legend><p class="s">請填國曆</p>
+    <div class="r r3"><select id="y" aria-label="年" aria-describedby="e-date"></select><select id="m" aria-label="月"></select><select id="d" aria-label="日"></select></div><p class="e" id="e-date" hidden></p></fieldset>
+  <fieldset><legend>準確的出生時間</legend><p class="s">幾點幾分都要準確，時間差一點，星盤就可能不一樣。可以看出生證明，或問家人。</p>
+    <div class="r r2"><select id="hh" aria-label="幾點" aria-describedby="e-time"></select><select id="mm" aria-label="幾分"></select></div>
+    <label class="ck"><input type="checkbox" id="sure">這個時間我查過或問過家人了</label><p class="e" id="e-time" hidden></p></fieldset>
+  <fieldset><legend>出生地</legend>
+    <div class="r"><select id="place" aria-label="出生縣市" aria-describedby="e-place"></select></div><input type="text" id="pt" maxlength="40" aria-label="國家和城市" placeholder="國家和城市，例如馬來西亞檳城" hidden><p class="e" id="e-place" hidden></p></fieldset>
+  <fieldset><legend>特別想看的方向</legend><p class="s">最多選兩個</p>
+    <div class="dirs"><label><input type="checkbox" id="d1" value="感情">感情</label><label><input type="checkbox" id="d2" value="工作">工作</label><label><input type="checkbox" id="d3" value="財運">財運</label><label><input type="checkbox" id="d4" value="自我探索">自我探索</label></div><p class="e" id="e-dir" role="status" hidden></p></fieldset>
+  <div class="f last"><label for="say">特別想看的事情</label><p class="s">例如最近的困擾，或是你想知道的事。沒有的話可以空著</p><div class="r"><textarea id="say" maxlength="300"></textarea></div></div>
+  <button class="b">填好了，看一下對不對</button>
+</form>
+<section id="done" hidden>
+  <h2 id="dh" tabindex="-1">確認一下資料</h2>
+  <p>出生日期和時間請再看一次。</p>
+  <dl id="sum"></dl>
+  <div id="phone"><a class="b line" id="line" target="_blank" rel="noopener">資料正確，傳給巧敲</a><p class="h">會打開 LINE，資料已經幫你填好<br>要在 LINE 按送出，我才會收到</p></div>
+  <button class="b sub" id="copy" type="button">複製資料</button>
+  <p class="h" id="ch" role="status"></p>
+  <textarea id="raw" readonly aria-label="你的資料文字" hidden></textarea>
+  <button class="lnk" id="back" type="button">回去修改</button>
+  <p class="h">這個網頁不會儲存你的資料</p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),now=new Date();
+const fill=(s,first,list)=>{s.replaceChildren(new Option(first,""),...list.map(([v,t])=>new Option(t,v)))};
+const seq=(a,b)=>Array.from({length:Math.abs(b-a)+1},(_,i)=>a<b?a+i:a-i);
+const part=h=>h<6?"凌晨":h<12?"早上":h===12?"中午":h<18?"下午":"晚上";
+const hour=h=>part(h)+" "+(h>12?h-12:h)+" 點";
+const two=n=>String(n).padStart(2,"0");
+fill($("y"),"年",seq(now.getFullYear(),1930).map(y=>[y,y+" 年"]));
+fill($("m"),"月",seq(1,12).map(x=>[x,x+" 月"]));
+fill($("d"),"日",seq(1,31).map(x=>[x,x+" 日"]));
+fill($("hh"),"幾點",seq(0,23).map(h=>[h,h===0?"半夜 12 點（00）":hour(h)+(h>12?"（"+h+"）":"")]));
+fill($("mm"),"幾分",seq(0,59).map(x=>[x,two(x)+" 分"]));
+fill($("place"),"選擇縣市",[..."台北市 新北市 基隆市 桃園市 新竹市 新竹縣 苗栗縣 台中市 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 台南市 高雄市 屏東縣 宜蘭縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣".split(" ").map(x=>[x,x]),["國外","台灣以外的地方"]]);
+const dirs=[...document.querySelectorAll(".dirs input")];
+const err=(k,t)=>{$("e-"+k).textContent=t;$("e-"+k).hidden=!t};
+const abroad=()=>{$("pt").hidden=$("place").value!=="國外"};
+$("place").onchange=()=>{abroad();err("place","")};
+$("name").oninput=()=>err("name","");$("pt").oninput=()=>err("place","");
+["y","m","d"].forEach(i=>$(i).onchange=()=>err("date",""));["hh","mm","sure"].forEach(i=>$(i).onchange=()=>err("time",""));
+dirs.forEach(x=>x.onchange=()=>{const over=dirs.filter(e=>e.checked).length>2;if(over)x.checked=false;err("dir",over?"最多選兩個，想換的話先取消一個":"")});
+let text="";
+const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+$("form").onsubmit=ev=>{
+  ev.preventDefault();
+  const v=i=>$(i).value.trim(),bad=[],need=(ok,k,t,f)=>{err(k,ok?"":t);if(!ok)bad.push(f)};
+  const y=+v("y"),m=+v("m"),d=+v("d"),dt=new Date(y,m-1,d);
+  need(v("name"),"name","請填你的 LINE 名字","name");
+  const full=v("y")&&v("m")&&v("d");
+  need(full&&dt.getMonth()===m-1&&dt<=new Date(),"date",full?"沒有這個日期，請再看一次":"年、月、日都要選",!v("y")?"y":!v("m")?"m":"d");
+  const time=v("hh")!==""&&v("mm")!=="";
+  need(time&&$("sure").checked,"time",time?"請確認時間準確後打勾。還不確定的話，先查好再回來填":"幾點、幾分都要選",v("hh")===""?"hh":v("mm")===""?"mm":"sure");
+  const out=v("place")==="國外";
+  need(v("place")&&(!out||v("pt")),"place",out?"請填國家和城市":"請選出生地",out?"pt":"place");
+  const pick=dirs.filter(x=>x.checked).map(x=>x.value);
+  need(pick.length,"dir","請至少選一個方向","d1");
+  if(bad.length){$(bad[0]).focus({preventScroll:true});$(bad[0]).closest("fieldset,.f").scrollIntoView({block:"start"});return}
+  const h=+v("hh"),mi=+v("mm");
+  const rows=[["LINE 名字",v("name")],["出生日期",`國曆 ${y} 年 ${m} 月 ${d} 日`],["出生時間",`${two(h)}:${two(mi)}（${h?hour(h):"半夜 12 點"} ${two(mi)} 分）`],["出生地",out?v("pt"):v("place")],["想看的方向",pick.join("、")]];
+  if(v("say"))rows.push(["特別想看的事",v("say")]);
+  $("sum").replaceChildren(...rows.map(([a,b])=>{const r=document.createElement("div"),t=document.createElement("dt"),c=document.createElement("dd");t.textContent=a;c.textContent=b;r.append(t,c);return r}));
+  text="星盤流年資料\n"+rows.map(r=>r.join("：")).join("\n");
+  $("line").href="https://line.me/R/oaMessage/%40550gvaox/?"+encodeURIComponent(text);
+  $("raw").value=text;$("raw").hidden=true;
+  $("phone").hidden=!phone;$("copy").className=phone?"b sub":"b";
+  $("ch").textContent=phone?"LINE 沒有打開的話，按這裡複製，再貼到我們的聊天室":"按複製，再到 LINE 貼到我們的聊天室送出";
+  $("form").hidden=true;$("done").hidden=false;scrollTo(0,0);$("dh").focus({preventScroll:true});
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(text);$("ch").textContent="複製好了，到 LINE 貼到我們的聊天室，按送出就可以"}
+  catch{$("raw").hidden=false;$("raw").focus();$("raw").select();$("ch").textContent="請自己複製下面這段文字，再貼到 LINE"}
+};
+$("back").onclick=()=>{$("done").hidden=true;$("form").hidden=false;scrollTo(0,0)};
+}
+</script>
+</body></html>
