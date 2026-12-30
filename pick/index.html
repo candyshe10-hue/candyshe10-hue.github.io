@@ -80,6 +80,7 @@ dialog::backdrop{background:#43161f73}
 .soon{padding:20px 4px;font-size:16px;color:#7a5660}
 #p1 h1{font-size:clamp(28px,8.2vw,38px)}#p1 .pick{margin-top:18px;font-weight:900}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.flip span{transition:none}}
+.pg,.ln{display:block}.pg+.pg{margin-top:1.1em}.ln{text-wrap:balance}
 </style>
 </head>
 <body><main>
@@ -89,39 +90,41 @@ dialog::backdrop{background:#43161f73}
   <div class="mid"><h2 id="n" tabindex="-1"></h2><button class="flip" id="flip" aria-label="翻開我的牌"><span><i id="back"></i><i class="f" id="front"></i></span></button><button class="b" id="open">翻開我的牌</button></div>
   <div id="ans" hidden>
     <div class="a"><section><h3>巧敲想要告訴你</h3><p class="pre" id="a0"></p></section><section><h3>接下來三個月</h3><p class="pre" id="a1"></p></section><section><h3>今天你可以做的一件事</h3><p class="pre" id="a2"></p></section></div>
-    <div class="q"><div class="deco" aria-hidden="true" style="justify-content:flex-start"><img src="img/heart.png" alt=""></div><p class="s" id="aq0">看到這裡，你心裡可能還是會想</p><h2 class="pre" id="aq"></h2><p class="s" id="all"></p><h3>你們現在是哪一種呢</h3><div id="o"></div></div>
+    <div class="q"><div class="deco" aria-hidden="true" style="justify-content:flex-start"><img src="img/heart.png" alt=""></div><p class="s" id="aq0">看到這裡，你心裡可能還是會想</p><h2 class="pre" id="aq"></h2><p class="s" id="all"></p><h3 id="kh"></h3><div id="o"></div></div>
     <div class="c" id="c" hidden><h2 class="pre" id="ct" tabindex="-1"></h2><p class="pre" id="cl2" style="margin:14px 0 26px" hidden></p><label for="w" id="cl" class="pre"></label><textarea id="w"></textarea><a class="b line" id="line" target="_blank" rel="noopener">想找巧敲看這題</a><p class="h">字會幫你帶到 LINE，按送出我才會看到<br>我會先聽你說，再告訴你怎麼進行和費用<br>還沒加好友？<a href="https://line.me/R/ti/p/@550gvaox" target="_blank" rel="noopener">先加巧敲的 LINE</a></p></div>
   </div>
   <button class="lnk" id="re">我選的不是這個數字</button>
 </div>
 </main>
 <dialog id="menu" aria-labelledby="mh"><div class="dh"><h2 id="mh">選一個題目</h2><button class="x" id="mx">關閉</button></div><div id="ml"></div><p class="soon">下一題準備中</p></dialog>
-<script src="topics.js?v=1798608022"></script>
+<script src="topics.js?v=1798625450"></script><!-- draft:true 的題目只在預覽看得到 -->
 <script>
 const $=i=>document.getElementById(i);
 const API="https://script.google.com/macros/s/AKfycbxmsd7k5KjtpntoGd5KpEv3b63lMjYd7_wbfOxYD74cUPiLmOGS3eC-WuLlGT5YZ3vtbA/exec";
-const LIVE=location.hostname==="candyshe10-hue.github.io",P=new URLSearchParams(location.search);
+const LIVE=location.hostname==="candyshe10-hue.github.io",TP=TOPICS.filter(t=>!t.draft||!LIVE),P=new URLSearchParams(location.search);
 const src=(P.get("src")||(/Instagram/i.test(navigator.userAgent)?"IG（未標記）":"其他")).slice(0,40);
 const uid="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),sent=new Set();
 let T,c,k;   // 目前的題目、牌、狀況
 const track=w=>{w="選牌"+T.id+"｜"+w;if(sent.has(w)||!LIVE)return;sent.add(w);fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"click",what:w,id:uid,topic:"",src})}).catch(()=>{})};
 const el=(t,p={})=>Object.assign(document.createElement(t),p);
+// 遇到逗號、句號就換行，行尾不留標點；空行分段
+const put=(i,s)=>$(i).replaceChildren(...s.split(/\n{2,}/).map(g=>{const d=el("span",{className:"pg"});d.append(...g.split(/[，。]\s*|\n|(?<=？)(?!」)/).filter(Boolean).map(x=>el("span",{className:"ln",textContent:x})));return d}));
 const numImg=x=>el("img",{src:"img/n"+x+".jpg",alt:""});
 const link=()=>{const w=$("w").value.trim();$("line").href="https://line.me/R/oaMessage/%40550gvaox/?"+encodeURIComponent("題目："+T.title+"\n我選了 "+c.num+"，抽到"+c.name+"\n"+k.m+(w?"\n"+w:"")+"\n我想看這題："+c.line)};
 function topic(t){
- T=t;$("p2").hidden=true;$("p1").hidden=false;$("tt").textContent=t.big||t.title;$("ts").textContent=t.sub;
+ T=t;$("p2").hidden=true;$("p1").hidden=false;$("tt").textContent=t.big||t.title;$("ts").textContent=t.sub;$("kh").textContent=t.kq||"你們現在是哪一種呢";
  $("g").replaceChildren(...t.cards.map(x=>{const b=el("button",{onclick:()=>pick(x)});b.setAttribute("aria-label",String(x.num));b.append(numImg(x.num));return b}));
  $("o").replaceChildren(...t.kinds.map(x=>{const b=el("button",{className:"o",textContent:x.b});b.setAttribute("aria-pressed","false");b.onclick=()=>{k=x;$("o").querySelectorAll("button").forEach(e=>e.setAttribute("aria-pressed",e===b));$("ct").textContent=x.t;$("cl").textContent=x.l;$("c").hidden=false;link();$("ct").focus({preventScroll:true});$("c").scrollIntoView({behavior:"smooth",block:"start"});track("狀況｜"+x.b)};return b}));
  scrollTo(0,0);track("打開")}
 function pick(x){
  c=x;$("p1").hidden=true;$("p2").hidden=false;$("ans").hidden=true;$("c").hidden=true;$("open").hidden=false;$("w").value="";
  $("flip").classList.remove("on");$("flip").disabled=false;$("n").textContent="你選的是 "+c.num;$("back").replaceChildren(numImg(c.num));
- $("front").replaceChildren(el("b",{textContent:c.name}),el("img",{src:c.img,alt:c.name}));
- [0,1,2].forEach(i=>{$("a"+i).textContent=c.a[i]||"";$("a"+i).parentNode.hidden=!c.a[i]});
- $("aq").textContent=c.ask;$("all").textContent="上面是給所有選 "+c.num+" 的人看的，所以沒辦法回答你這一題。"+T.why;$("cl2").textContent=T.close||"";$("cl2").hidden=!T.close;
+ $("front").replaceChildren(el("b",{textContent:c.name}),...(c.img?[el("img",{src:c.img,alt:c.name})]:[]));
+ [0,1,2].forEach(i=>{put("a"+i,c.a[i]||"");$("a"+i).parentNode.hidden=!c.a[i]});
+ $("aq").textContent=c.ask;put("all","上面是給所有選 "+c.num+" 的人看的，所以沒辦法回答你這一題。\n\n"+T.why);put("cl2",T.close||"");$("cl2").hidden=!T.close;
  $("o").querySelectorAll("button").forEach(e=>e.setAttribute("aria-pressed","false"));scrollTo(0,0);$("n").focus({preventScroll:true});track("選"+c.num)}
 function flip(){const f=$("flip"),now=c;if(f.disabled)return;f.classList.add("on");f.disabled=true;$("open").hidden=true;$("n").textContent=c.name+"｜"+c.pos;setTimeout(()=>{if(c===now&&f.disabled)$("ans").hidden=false},700);track("翻牌"+c.num)}
-$("ml").append(...TOPICS.map((t,i)=>{const b=el("button",{className:"ti",onclick:()=>{$("menu").close();try{history.replaceState(null,"","#t"+t.id)}catch{}topic(t)}});if(!i)b.append(el("em",{textContent:"最新"}),el("br"));b.append(t.title,el("small",{textContent:t.sub}));return b}));
+$("ml").append(...TP.map((t,i)=>{const b=el("button",{className:"ti",onclick:()=>{$("menu").close();try{history.replaceState(null,"","#t"+t.id)}catch{}topic(t)}});if(!i)b.append(el("em",{textContent:"最新"}),el("br"));b.append(t.title,el("small",{textContent:t.sub}));return b}));
 $("mb").onclick=()=>{$("menu").showModal();track("打開選單")};
 $("mx").onclick=()=>$("menu").close();
 $("menu").onclick=e=>{if(e.target===$("menu")){const r=$("menu").getBoundingClientRect();if(e.clientX<r.left)$("menu").close()}};
@@ -129,5 +132,5 @@ $("flip").onclick=$("open").onclick=flip;$("w").oninput=link;$("w").placeholder=
 $("line").onclick=()=>track("按LINE");
 $("re").onclick=()=>{$("p2").hidden=true;$("p1").hidden=false;scrollTo(0,0)};
 const want=location.hash.startsWith("#t")?location.hash.slice(2):P.get("q");
-topic(TOPICS.find(t=>t.id===want)||TOPICS[0]);
+topic(TP.find(t=>t.id===want)||TP[0]);
 </script></body></html>
